@@ -1,0 +1,14 @@
+# Security headers for every response (Cloudflare Workers static assets).
+# Docs: https://developers.cloudflare.com/workers/static-assets/headers/
+# Allowed outside origins: Supabase (data, auth, files), Bunny Stream (video player), Google Fonts.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co https://*.b-cdn.net; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-src https://iframe.mediadelivery.net; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), fullscreen=(self "https://iframe.mediadelivery.net"), encrypted-media=(self "https://iframe.mediadelivery.net")
+  Cross-Origin-Opener-Policy: same-origin
+
+# Hashed build files never change: cache for a year.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

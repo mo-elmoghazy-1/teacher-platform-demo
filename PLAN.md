@@ -18,8 +18,8 @@ React + Vite + TypeScript + Tailwind (RTL) على Cloudflare، وSupabase (dev +
 
 ## المراحل
 - [x] 0. Setup check (Node v26.13.1 LTS، git 2.56.1، Stitch متصل)
-- [ ] 1. التصميم: DESIGN.md + 23 شاشة HTML في `design/mockups/` (Stitch اتساب لأنه كان بطيء وبيقطع). مستني موافقة المالك، وبعدها مكتبة المكونات **[STOP]**
-- [ ] 2. Skeleton: routing، design system، RTL، خطوط، deploy preview **[STOP]**
+- [x] 1. التصميم: DESIGN.md + 23 شاشة HTML في `design/mockups/` (Stitch اتساب لأنه كان بطيء وبيقطع)، ومكتبة المكونات، وصفحة تجربة الألوان `/ui`
+- [x] 2. Skeleton: routing، 3 قوالب (عام، طالب، مدرس)، الصفحة الرئيسية، الدخول والتسجيل (من غير سيرفر)، security headers، إعداد Cloudflare. **فاضل: المالك يعمل حساب Cloudflare ويرفع أول نسخة**
 - [ ] 3. Database schema + RLS + seed + RLS tests **[STOP]**
 - [ ] 4. Auth: تسجيل، دخول، reset، بروفايل، موافقة، أجهزة، جلسة واحدة **[STOP]**
 - [ ] 5. الكورسات، صفحة الدرس، مشغل Bunny الآمن، العلامة المائية، التقدم **[STOP]**

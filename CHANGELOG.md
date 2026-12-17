@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 — 2026-12-17 (Phase 2: skeleton)
+- React Router 8 data router: public, student (bottom tabs), focus (quiz) and teacher (sidebar) layouts; teacher area and /ui lazy-loaded.
+- Landing page driven by `config/teacher.json`; login and sign-up forms with zod validation (Egyptian mobile format, parent consent). No backend yet.
+- Placeholder pages for every planned route, 404 page.
+- Cloudflare Workers static-assets config (`wrangler.jsonc`, SPA fallback) and `public/_headers` (HSTS, CSP, Referrer-Policy, Permissions-Policy, immutable cache for /assets).
+- `scripts/serve-dist.mjs`: serves the build locally with the same headers (wrangler's local runtime fails on this machine with SQLITE_CANTOPEN).
+- Note: main bundle is 141 kB gzip; revisit in phase 9 (Lighthouse).
+
 ## 0.1.0 — 2026-12-17 (Phase 0–1)
 - PLAN.md, DESIGN.md, placeholder `config/teacher.json`.
 - 23 static mockups in `design/mockups/` (13 student mobile, 10 teacher desktop). Stitch dropped: generation kept timing out.

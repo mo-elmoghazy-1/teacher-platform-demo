@@ -1,4 +1,4 @@
-{
+﻿{
   "version": "0.0.1",
   "configurations": [
     {
@@ -8,6 +8,9 @@
       "port": 5173
     },
     {
+      "name": "dist-with-headers", "runtimeExecutable": "node", "runtimeArgs": ["scripts/serve-dist.mjs", "dist", "8788"], "port": 8788
+    },
+    {
       "name": "mockups",
       "runtimeExecutable": "npx",
       "runtimeArgs": ["--yes", "http-server", "design/mockups", "-a", "127.0.0.1", "-p", "5180", "-c-1"],
@@ -15,3 +18,4 @@
     }
   ]
 }
+

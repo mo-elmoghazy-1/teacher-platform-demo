@@ -1,0 +1,11 @@
+{
+  // Static site only: no Worker script, so every request is a free static-asset request.
+  // Docs: https://developers.cloudflare.com/workers/static-assets/
+  "name": "teacher-platform",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./dist/",
+    // Unknown paths (/app/courses ...) get index.html so React Router can handle them.
+    "not_found_handling": "single-page-application"
+  }
+}

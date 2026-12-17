@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>شاشات الطالب — تصميم مبدئي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="tokens.js"></script>
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<link rel="stylesheet" href="base.css" />
+</head>
+<body>
+<header class="px-8 pt-8">
+  <a href="index.html" class="text-sm text-brand-700">→ كل الشاشات</a>
+  <h1 class="text-2xl font-bold mt-2">شاشات الطالب (موبايل)</h1>
+  <p class="text-ink-muted text-sm mt-1">البيانات اللي فيها مؤقتة: اسم المدرس والمادة والأسعار هتتغير من config/teacher.json.</p>
+</header>
+
+<main class="gallery">
+
+<!-- 01 Landing -->
+<div><div class="shot-label">01 · الصفحة الرئيسية للمدرس</div>
+<section class="phone"><div class="scroll">
+  <div class="flex items-center justify-between px-4 h-14 border-b border-line bg-white">
+    <span class="font-bold text-lg">أ. أحمد سالم</span>
+    <a class="text-sm font-semibold text-brand-700">تسجيل الدخول</a>
+  </div>
+  <div class="px-4 pt-6 pb-8">
+    <span class="pill bg-brand-50 text-brand-700">فيزياء · ثانوية عامة</span>
+    <h2 class="text-[30px] leading-[40px] font-bold mt-3">فيزياء تالتة ثانوي، مشروحة خطوة بخطوة</h2>
+    <p class="text-ink-muted mt-2 leading-7">شرح، وواجب، وامتحان بعد كل درس، وتقرير لولي الأمر.</p>
+    <div class="grid gap-2 mt-5">
+      <a class="btn btn-primary w-full">اشترك دلوقتي</a>
+      <a class="btn btn-secondary w-full"><i data-lucide="play-circle" class="w-5 h-5"></i>شوف حصة مجانية</a>
+    </div>
+    <div class="mt-6 rounded-card bg-[#E4E2DC] h-56 flex items-end p-4">
+      <div class="bg-white/90 rounded-lg px-3 py-2 text-sm"><b>أ. أحمد سالم</b><div class="text-ink-muted text-xs">مدرس فيزياء · 12 سنة خبرة</div></div>
+    </div>
+  </div>
+  <div class="px-4 grid grid-cols-3 gap-2">
+    <div class="card p-3"><i data-lucide="video" class="w-5 h-5 text-brand-700"></i><div class="font-bold mt-2 num">+120</div><div class="text-xs text-ink-muted">حصة مسجلة</div></div>
+    <div class="card p-3"><i data-lucide="clipboard-check" class="w-5 h-5 text-brand-700"></i><div class="font-bold mt-2">امتحان</div><div class="text-xs text-ink-muted">بعد كل درس</div></div>
+    <div class="card p-3"><i data-lucide="users" class="w-5 h-5 text-brand-700"></i><div class="font-bold mt-2">تقرير</div><div class="text-xs text-ink-muted">لولي الأمر</div></div>
+  </div>
+  <div class="px-4 mt-8">
+    <h3 class="text-lg font-semibold mb-3">إزاي تبدأ</h3>
+    <ol class="space-y-2">
+      <li class="card p-4 flex gap-3 items-center"><span class="w-8 h-8 rounded-full bg-brand-50 text-brand-700 font-bold flex items-center justify-center num">1</span>اعمل حساب برقم موبايلك</li>
+      <li class="card p-4 flex gap-3 items-center"><span class="w-8 h-8 rounded-full bg-brand-50 text-brand-700 font-bold flex items-center justify-center num">2</span>اشتري كود أو حوّل بإنستا باي</li>
+      <li class="card p-4 flex gap-3 items-center"><span class="w-8 h-8 rounded-full bg-brand-50 text-brand-700 font-bold flex items-center justify-center num">3</span>ابدأ الحصص والامتحانات</li>
+    </ol>
+  </div>
+  <div class="px-4 mt-8">
+    <h3 class="text-lg font-semibold mb-3">الأسعار</h3>
+    <div class="card p-4 flex items-center justify-between"><div><div class="font-semibold">تالتة ثانوي</div><div class="text-xs text-ink-muted">الشهر كامل: حصص + واجبات + امتحانات</div></div><div class="text-brand-700 font-bold num">200 ج</div></div>
+    <div class="card p-4 flex items-center justify-between mt-2"><div><div class="font-semibold">تانية ثانوي</div><div class="text-xs text-ink-muted">الشهر كامل</div></div><div class="text-brand-700 font-bold num">200 ج</div></div>
+  </div>
+  <div class="px-4 mt-8 pb-10">
+    <h3 class="text-lg font-semibold mb-3">أسئلة بتتسأل كتير</h3>
+    <details class="card p-4" open><summary class="font-medium cursor-pointer">إزاي أدفع؟</summary><p class="text-sm text-ink-muted mt-2 leading-6">بكود من السنتر أو المكتبة، أو تحويل إنستا باي أو فودافون كاش وترفع صورة الإيصال.</p></details>
+    <details class="card p-4 mt-2"><summary class="font-medium cursor-pointer">أقدر أتفرج من كام جهاز؟</summary></details>
+    <details class="card p-4 mt-2"><summary class="font-medium cursor-pointer">ولي الأمر يتابع إزاي؟</summary></details>
+    <a class="btn btn-secondary w-full mt-6"><i data-lucide="message-circle" class="w-5 h-5"></i>كلّمنا على واتساب</a>
+    <p class="text-xs text-ink-muted mt-6">سياسة الخصوصية · الشروط</p>
+  </div>
+</div></section></div>
+
+<!-- 02 Sign up -->
+<div><div class="shot-label">02 · إنشاء حساب</div>
+<section class="phone"><div class="scroll px-4 pb-8">
+  <div class="h-14 flex items-center"><i data-lucide="arrow-right" class="w-6 h-6"></i></div>
+  <h2 class="text-2xl font-bold">اعمل حسابك</h2>
+  <p class="text-ink-muted text-sm mt-1">محتاجين بياناتك الأساسية بس.</p>
+  <form class="space-y-4 mt-6">
+    <div><label class="label">الاسم بالكامل</label><input class="input" value="يوسف محمد عبد الله" /></div>
+    <div><label class="label">رقم موبايلك</label><input class="input ltr border-bad" value="0112345" /><p class="text-xs text-bad mt-1 flex items-center gap-1"><i data-lucide="alert-circle" class="w-4 h-4"></i>الرقم لازم يبدأ بـ 01 ويكون 11 رقم</p></div>
+    <div><label class="label">رقم موبايل ولي الأمر</label><input class="input ltr" placeholder="01XXXXXXXXX" /><p class="help">عشان يتابع مستواك.</p></div>
+    <div><label class="label">الصف</label><select class="input"><option>تالتة ثانوي</option></select></div>
+    <div><label class="label">المحافظة <span class="text-ink-muted font-normal">(اختياري)</span></label><select class="input"><option>اختار</option></select></div>
+    <div><label class="label">كلمة السر</label><div class="relative"><input type="password" class="input pl-11" value="12345678" /><i data-lucide="eye" class="w-5 h-5 absolute left-3 top-3.5 text-ink-muted"></i></div><p class="help">8 حروف أو أرقام على الأقل.</p></div>
+    <label class="flex gap-3 items-start text-sm leading-6"><input type="checkbox" class="mt-1 w-5 h-5 accent-brand-700" checked />ولي أمري موافق على التسجيل، وقريت <a class="text-brand-700 font-semibold underline">سياسة الخصوصية</a>.</label>
+    <button type="button" class="btn btn-primary w-full">إنشاء الحساب</button>
+    <p class="text-center text-sm text-ink-muted">عندك حساب؟ <a class="text-brand-700 font-semibold">ادخل</a></p>
+  </form>
+</div></section></div>
+
+<!-- 03 Log in -->
+<div><div class="shot-label">03 · تسجيل الدخول (مع رسالة جهاز تالت)</div>
+<section class="phone"><div class="scroll px-4">
+  <div class="h-14 flex items-center font-bold text-lg">أ. أحمد سالم</div>
+  <div class="mt-4 rounded-lg border border-bad/30 bg-bad-soft text-bad p-3 text-sm flex gap-2 leading-6"><i data-lucide="smartphone" class="w-5 h-5 shrink-0 mt-0.5"></i>الحساب ده مفتوح على جهازين قبل كده. كلّم المدرس عشان يمسح جهاز.</div>
+  <h2 class="text-2xl font-bold mt-6">أهلًا بيك تاني</h2>
+  <p class="text-ink-muted text-sm mt-1">ادخل عشان تكمّل حصصك.</p>
+  <div class="space-y-4 mt-6">
+    <div><label class="label">رقم الموبايل</label><input class="input ltr" placeholder="01XXXXXXXXX" /></div>
+    <div><label class="label">كلمة السر</label><input type="password" class="input" /></div>
+    <a class="text-sm text-brand-700 font-semibold block">نسيت كلمة السر؟</a>
+    <button class="btn btn-primary w-full">دخول</button>
+  </div>
+  <div class="mt-6 rounded-lg bg-brand-50 p-3 text-sm flex gap-2 leading-6 text-brand-800"><i data-lucide="shield-check" class="w-5 h-5 shrink-0 mt-0.5"></i>حسابك يشتغل على جهازين بس. لو غيّرت موبايلك كلّم المدرس.</div>
+  <p class="text-center text-sm text-ink-muted mt-6">لسه معندكش حساب؟ <a class="text-brand-700 font-semibold">اعمل حساب</a></p>
+</div></section></div>
+
+<!-- 04 Home -->
+<div><div class="shot-label">04 · الرئيسية</div>
+<section class="phone"><div class="scroll px-4 pb-6">
+  <div class="h-16 flex items-center justify-between">
+    <div><div class="font-bold text-lg">صباح الخير، يوسف</div><span class="pill bg-brand-50 text-brand-700">تالتة ثانوي</span></div>
+    <span class="relative"><i data-lucide="bell" class="w-6 h-6"></i><span class="absolute -top-0.5 -left-0.5 w-2.5 h-2.5 rounded-full bg-bad"></span></span>
+  </div>
+  <h3 class="font-semibold mt-4 mb-2">كمّل من مكان ما وقفت</h3>
+  <div class="card overflow-hidden">
+    <div class="h-36 bg-ink relative flex items-center justify-center"><i data-lucide="play" class="w-10 h-10 text-white"></i></div>
+    <div class="p-4"><div class="text-xs text-ink-muted">ديسمبر · الحصة 7</div><div class="font-semibold mt-1">قانون كيرشوف</div>
+      <div class="h-1.5 bg-line rounded-full mt-3"><div class="h-full w-[64%] bg-brand-700 rounded-full"></div></div>
+      <div class="flex justify-between items-center mt-3"><span class="text-xs text-ink-muted num">اتفرجت 64%</span><a class="btn btn-primary btn-sm">كمّل</a></div></div>
+  </div>
+  <h3 class="font-semibold mt-6 mb-2">امتحانات جاية</h3>
+  <div class="card divide-y divide-line">
+    <div class="p-4 flex justify-between items-center"><div><div class="font-medium">امتحان الحصة 7</div><div class="text-xs text-ink-muted num">الخميس 19 ديسمبر · 8:00 م</div></div><span class="pill bg-warn-soft text-warn">بعد يومين</span></div>
+    <div class="p-4 flex justify-between items-center"><div><div class="font-medium">امتحان شهر ديسمبر</div><div class="text-xs text-ink-muted num">السبت 28 ديسمبر</div></div><span class="pill bg-canvas text-ink-muted border border-line">بعد 11 يوم</span></div>
+  </div>
+  <h3 class="font-semibold mt-6 mb-2">كورساتي</h3>
+  <div class="card p-4"><div class="font-semibold">فيزياء تالتة ثانوي — ديسمبر</div><div class="text-sm text-ink-muted mt-1 num">12 من 20 حصة</div><div class="text-xs text-warn mt-2 flex items-center gap-1"><i data-lucide="clock" class="w-4 h-4"></i>متاح لحد 31 ديسمبر</div></div>
+  <h3 class="font-semibold mt-6 mb-2">من المدرس</h3>
+  <div class="card p-4"><div class="text-xs text-ink-muted">امبارح</div><div class="text-sm mt-1 leading-6">حصة المراجعة يوم الجمعة الساعة 6 بدل 8. الواجب لازم يتحل قبلها.</div></div>
+</div>
+<nav class="tabbar" data-tab="home"></nav></section></div>
+
+<!-- 05 Course -->
+<div><div class="shot-label">05 · صفحة الكورس</div>
+<section class="phone"><div class="scroll px-4 pb-6">
+  <div class="h-14 flex items-center gap-3"><i data-lucide="arrow-right" class="w-6 h-6"></i><span class="font-semibold">فيزياء تالتة ثانوي</span></div>
+  <div class="card p-4"><div class="text-sm text-ink-muted num">20 حصة · 6 امتحانات</div><div class="flex items-center gap-3 mt-2"><div class="flex-1 h-2 bg-line rounded-full"><div class="h-full w-[45%] bg-brand-700 rounded-full"></div></div><span class="text-sm font-semibold text-brand-700 num">45%</span></div></div>
+  <div class="flex gap-2 mt-4 overflow-x-auto text-sm">
+    <span class="pill border border-line bg-white py-2 px-4">أكتوبر</span><span class="pill border border-line bg-white py-2 px-4">نوفمبر</span><span class="pill bg-brand-700 text-white py-2 px-4">ديسمبر</span><span class="pill border border-line bg-white py-2 px-4 text-ink-muted"><i data-lucide="lock" class="w-3 h-3"></i>يناير</span>
+  </div>
+  <div class="card divide-y divide-line mt-4">
+    <div class="p-4 flex gap-3 items-center"><i data-lucide="check-circle-2" class="w-6 h-6 text-ok"></i><div class="flex-1"><div class="font-medium">1. الكهربية التيارية</div><div class="text-xs text-ink-muted num">45 دقيقة · 9/10</div></div></div>
+    <div class="p-4 flex gap-3 items-center"><i data-lucide="check-circle-2" class="w-6 h-6 text-ok"></i><div class="flex-1"><div class="font-medium">2. قانون أوم</div><div class="text-xs text-ink-muted num">50 دقيقة · 8/10</div></div></div>
+    <div class="p-4 flex gap-3 items-center bg-brand-50/50"><i data-lucide="play-circle" class="w-6 h-6 text-brand-700"></i><div class="flex-1"><div class="font-medium">3. توصيل المقاومات</div><div class="text-xs text-ink-muted num">55 دقيقة · اتفرجت 40%</div></div></div>
+    <div class="p-4 flex gap-3 items-center text-ink-muted"><i data-lucide="lock" class="w-6 h-6"></i><div class="flex-1"><div class="font-medium">4. قانون كيرشوف</div><div class="text-xs">لازم تنجح في امتحان الحصة 3 الأول</div></div></div>
+    <div class="p-4 flex gap-3 items-center"><i data-lucide="play-circle" class="w-6 h-6 text-brand-700"></i><div class="flex-1"><div class="font-medium">5. مراجعة الشهر</div><div class="text-xs text-ink-muted num">40 دقيقة</div></div><span class="pill bg-brand-50 text-brand-700">مجانية</span></div>
+  </div>
+  <div class="card p-4 mt-4"><div class="flex justify-between"><div class="font-semibold flex items-center gap-2"><i data-lucide="lock" class="w-4 h-4"></i>شهر يناير</div><div class="font-bold text-brand-700 num">200 ج</div></div>
+    <div class="grid grid-cols-2 gap-2 mt-4"><a class="btn btn-primary btn-sm h-11">عندي كود</a><a class="btn btn-secondary btn-sm h-11">ادفع بالتحويل</a></div></div>
+</div>
+<nav class="tabbar" data-tab="courses"></nav></section></div>
+
+<!-- 06 Lesson -->
+<div><div class="shot-label">06 · صفحة الحصة (العلامة المائية بتتحرك)</div>
+<section class="phone"><div class="scroll pb-6">
+  <div class="h-14 flex items-center gap-3 px-4"><i data-lucide="arrow-right" class="w-6 h-6"></i><span class="text-sm text-ink-muted">ديسمبر · الحصة 3</span></div>
+  <div class="relative bg-ink aspect-video" id="player">
+    <div class="absolute inset-0 flex items-center justify-center"><span class="w-14 h-14 rounded-full bg-white/15 flex items-center justify-center"><i data-lucide="play" class="w-7 h-7 text-white"></i></span></div>
+    <div class="absolute bottom-0 inset-x-0 h-8 flex items-center gap-3 px-3 text-white/80 text-xs ltr num"><span>12:04 / 55:00</span><div class="flex-1 h-1 bg-white/20 rounded"><div class="h-full w-[22%] bg-white rounded"></div></div></div>
+    <span class="wm" data-wm>يوسف محمد · 4821 · K7Q2</span>
+  </div>
+  <div class="px-4">
+    <h2 class="text-xl font-bold mt-4">توصيل المقاومات على التوالي والتوازي</h2>
+    <p class="text-sm text-ink-muted mt-1 num">55 دقيقة · اتفرجت 40%</p>
+    <div class="flex border-b border-line mt-4 text-sm"><a class="px-4 py-3 border-b-2 border-brand-700 text-brand-700 font-semibold">الملفات</a><a class="px-4 py-3 text-ink-muted">الامتحان</a><a class="px-4 py-3 text-ink-muted">ملاحظات</a></div>
+    <div class="card p-4 mt-4 flex items-center gap-3"><i data-lucide="file-text" class="w-6 h-6 text-bad"></i><div class="flex-1"><div class="font-medium">ملزمة الحصة 3</div><div class="text-xs text-ink-muted ltr text-right num">PDF · 2.1 MB</div></div><a class="btn btn-secondary btn-sm">افتح</a></div>
+    <div class="card p-4 mt-3"><div class="font-semibold">امتحان الحصة</div><div class="text-sm text-ink-muted mt-1 num">10 أسئلة · 15 دقيقة · محاولتين</div><a class="btn btn-primary w-full mt-4">ابدأ الامتحان</a></div>
+    <div class="grid grid-cols-2 gap-2 mt-4"><a class="btn btn-secondary btn-sm h-11"><i data-lucide="chevron-right" class="w-4 h-4"></i>اللي فاتت</a><a class="btn btn-secondary btn-sm h-11">الجاية<i data-lucide="chevron-left" class="w-4 h-4"></i></a></div>
+    <p class="text-xs text-ink-muted mt-4 flex gap-1 items-center"><i data-lucide="info" class="w-4 h-4"></i>الفيديو عليه اسمك عشان يحمي حقوق المدرس.</p>
+  </div>
+</div>
+<nav class="tabbar" data-tab="courses"></nav></section></div>
+
+<!-- 07 Redeem code -->
+<div><div class="shot-label">07 · تفعيل كود</div>
+<section class="phone"><div class="scroll px-4 pb-6">
+  <div class="h-14 flex items-center gap-3"><i data-lucide="arrow-right" class="w-6 h-6"></i><span class="font-semibold">تفعيل كود</span></div>
+  <p class="text-ink-muted leading-7 mt-2">اكتب الكود اللي على الكارت اللي اشتريته من السنتر أو المكتبة.</p>
+  <label class="label mt-6">الكود</label>
+  <input class="input ltr text-center text-xl tracking-[0.2em] font-semibold h-14" value="ABCD-EFGH-JKMN" />
+  <p class="help">12 حرف. مفيش فيه 0 ولا O ولا 1 ولا I عشان ميتلخبطوش.</p>
+  <button class="btn btn-primary w-full mt-4">فعّل الكود</button>
+  <div class="mt-6 rounded-card bg-ok-soft border border-ok/20 p-4">
+    <div class="flex gap-2 items-center font-semibold text-ok"><i data-lucide="check-circle-2" class="w-5 h-5"></i>اتفعّل</div>
+    <p class="text-sm mt-2 leading-6">فيزياء تالتة ثانوي — شهر يناير<br /><span class="text-ink-muted num">متاح لحد 15 فبراير</span></p>
+    <a class="btn btn-primary btn-sm mt-3">روح للكورس</a>
+  </div>
+  <div class="mt-3 rounded-card bg-warn-soft border border-warn/20 p-4 text-sm text-warn flex gap-2 leading-6"><i data-lucide="timer" class="w-5 h-5 shrink-0"></i>جربت 5 أكواد غلط. استنى 15 دقيقة وجرب تاني.</div>
+</div>
+<nav class="tabbar" data-tab="courses"></nav></section></div>
+
+<!-- 08 Pay by transfer -->
+<div><div class="shot-label">08 · الدفع بالتحويل</div>
+<section class="phone"><div class="scroll px-4 pb-6">
+  <div class="h-14 flex items-center gap-3"><i data-lucide="arrow-right" class="w-6 h-6"></i><span class="font-semibold">ادفع بالتحويل</span></div>
+  <div class="card p-4 flex justify-between items-center"><div><div class="text-xs text-ink-muted">هتشترك في</div><div class="font-semibold">فيزياء تالتة — شهر يناير</div></div><div class="text-2xl font-bold num">200 ج</div></div>
+  <h3 class="font-semibold mt-6 flex gap-2 items-center"><span class="w-6 h-6 rounded-full bg-brand-700 text-white text-xs flex items-center justify-center num">1</span>حوّل المبلغ</h3>
+  <div class="card p-4 mt-2 border-brand-700 border-2"><div class="flex justify-between items-center"><span class="font-medium">إنستا باي</span><i data-lucide="circle-dot" class="w-5 h-5 text-brand-700"></i></div><div class="flex justify-between items-center mt-2 bg-canvas rounded-lg px-3 py-2"><span class="ltr font-semibold">teacher@instapay</span><i data-lucide="copy" class="w-4 h-4 text-ink-muted"></i></div></div>
+  <div class="card p-4 mt-2"><div class="flex justify-between items-center"><span class="font-medium">فودافون كاش</span><i data-lucide="circle" class="w-5 h-5 text-ink-muted"></i></div></div>
+  <h3 class="font-semibold mt-6 flex gap-2 items-center"><span class="w-6 h-6 rounded-full bg-brand-700 text-white text-xs flex items-center justify-center num">2</span>ارفع صورة الإيصال</h3>
+  <div class="mt-2 rounded-card border-2 border-dashed border-line bg-white p-6 text-center"><i data-lucide="image-up" class="w-8 h-8 mx-auto text-ink-muted"></i><div class="font-medium mt-2">اختار صورة</div><div class="text-xs text-ink-muted mt-1">JPG أو PNG أو PDF · أقل من 5 ميجا</div></div>
+  <div class="mt-4"><label class="label">رقم العملية أو الرقم اللي حوّلت منه</label><input class="input ltr" /></div>
+  <button class="btn btn-primary w-full mt-4">ابعت الطلب</button>
+  <h3 class="font-semibold mt-8 mb-2">طلباتي</h3>
+  <div class="card divide-y divide-line text-sm">
+    <div class="p-3 flex justify-between items-center"><span>يناير · 200 ج</span><span class="pill bg-warn-soft text-warn">بيتراجع</span></div>
+    <div class="p-3 flex justify-between items-center"><span>ديسمبر · 200 ج</span><span class="pill bg-ok-soft text-ok">اتقبل</span></div>
+    <div class="p-3"><div class="flex justify-between items-center"><span>نوفمبر · 200 ج</span><span class="pill bg-bad-soft text-bad">اترفض</span></div><div class="text-xs text-ink-muted mt-1">السبب: الإيصال مش واضح</div></div>
+  </div>
+</div></section></div>
+
+<!-- 09 Quiz -->
+<div><div class="shot-label">09 · الامتحان</div>
+<section class="phone">
+  <div class="h-14 px-4 flex items-center justify-between border-b border-line bg-white"><i data-lucide="x" class="w-6 h-6"></i><span class="font-semibold text-sm">امتحان الحصة 3</span><span class="pill bg-canvas border border-line py-1 num"><i data-lucide="clock" class="w-4 h-4"></i>12:45</span></div>
+  <div class="scroll px-4 pb-6">
+    <div class="flex justify-between text-sm mt-4"><span class="font-semibold num">سؤال 4 من 10</span><a class="text-ink-muted flex items-center gap-1"><i data-lucide="flag" class="w-4 h-4"></i>علّمه</a></div>
+    <div class="h-1.5 bg-line rounded-full mt-2"><div class="h-full w-[40%] bg-brand-700 rounded-full"></div></div>
+    <p class="text-lg font-semibold leading-8 mt-6">مقاومتين 4 أوم و6 أوم متوصلين على التوازي. المقاومة المكافئة تساوي:</p>
+    <div class="mt-4 h-28 card flex items-center justify-center text-ink-muted text-xs">رسم الدايرة</div>
+    <div class="space-y-2 mt-4">
+      <label class="card p-4 flex gap-3 items-center"><span class="w-8 h-8 rounded-full border border-line flex items-center justify-center text-sm">أ</span><span class="num">10 أوم</span></label>
+      <label class="rounded-card border-2 border-brand-700 bg-brand-50 p-4 flex gap-3 items-center"><span class="w-8 h-8 rounded-full bg-brand-700 text-white flex items-center justify-center text-sm">ب</span><span class="num font-semibold">2.4 أوم</span></label>
+      <label class="card p-4 flex gap-3 items-center"><span class="w-8 h-8 rounded-full border border-line flex items-center justify-center text-sm">ج</span><span class="num">5 أوم</span></label>
+      <label class="card p-4 flex gap-3 items-center"><span class="w-8 h-8 rounded-full border border-line flex items-center justify-center text-sm">د</span><span class="num">24 أوم</span></label>
+    </div>
+  </div>
+  <div class="p-4 border-t border-line bg-white grid grid-cols-2 gap-2"><a class="btn btn-secondary">السابق</a><a class="btn btn-primary">التالي</a></div>
+</section></div>
+
+<!-- 10 Quiz result -->
+<div><div class="shot-label">10 · نتيجة الامتحان</div>
+<section class="phone"><div class="scroll px-4 pb-6">
+  <div class="h-14 flex items-center gap-3"><i data-lucide="x" class="w-6 h-6"></i><span class="font-semibold">نتيجة امتحان الحصة 3</span></div>
+  <div class="mt-4"><span class="pill bg-ok-soft text-ok">ناجح</span><div class="text-5xl font-bold mt-3 num">8 <span class="text-2xl text-ink-muted">من 10</span></div><p class="text-sm text-ink-muted mt-2 num">خلصته في 11 دقيقة · المحاولة 1 من 2</p></div>
+  <div class="grid grid-cols-3 gap-2 mt-6 text-center">
+    <div class="card p-3"><div class="text-xl font-bold text-ok num">8</div><div class="text-xs text-ink-muted">صح</div></div>
+    <div class="card p-3"><div class="text-xl font-bold text-bad num">2</div><div class="text-xs text-ink-muted">غلط</div></div>
+    <div class="card p-3"><div class="text-xl font-bold num">0</div><div class="text-xs text-ink-muted">متسابش</div></div>
+  </div>
+  <h3 class="font-semibold mt-6 mb-2">راجع النقط دي</h3>
+  <div class="flex gap-2 flex-wrap"><span class="pill bg-warn-soft text-warn py-1.5">التوصيل على التوازي</span><span class="pill bg-warn-soft text-warn py-1.5">حساب التيار</span></div>
+  <div class="card p-4 mt-6 flex gap-3 text-sm text-ink-muted leading-6"><i data-lucide="lock" class="w-5 h-5 shrink-0"></i>الإجابات الصح هتظهر بعد ما الامتحان يقفل يوم 20 ديسمبر.</div>
+  <a class="btn btn-primary w-full mt-6">روح للحصة الجاية</a>
+  <a class="btn btn-secondary w-full mt-2">ارجع للكورس</a>
+</div></section></div>
+
+<!-- 11 My results -->
+<div><div class="shot-label">11 · نتايجي</div>
+<section class="phone"><div class="scroll px-4 pb-6">
+  <div class="h-14 flex items-center font-bold text-lg">نتايجي</div>
+  <div class="grid grid-cols-3 gap-2">
+    <div class="card p-3"><div class="text-xl font-bold num">82%</div><div class="text-xs text-ink-muted">متوسطك</div></div>
+    <div class="card p-3"><div class="text-xl font-bold num">9</div><div class="text-xs text-ink-muted">امتحانات</div></div>
+    <div class="card p-3"><div class="text-xl font-bold num">14</div><div class="text-xs text-ink-muted">حصة اتفرجت</div></div>
+  </div>
+  <div class="card p-4 mt-4"><div class="font-semibold text-sm">آخر 6 امتحانات</div>
+    <div class="flex items-end gap-3 h-32 mt-4" aria-label="درجات آخر 6 امتحانات">
+      <div class="flex-1 flex flex-col items-center gap-1"><span class="text-xs num">70</span><div class="w-full bg-brand-100 rounded-t" style="height:70%"></div></div>
+      <div class="flex-1 flex flex-col items-center gap-1"><span class="text-xs num">90</span><div class="w-full bg-brand-100 rounded-t" style="height:90%"></div></div>
+      <div class="flex-1 flex flex-col items-center gap-1"><span class="text-xs num">60</span><div class="w-full bg-brand-100 rounded-t" style="height:60%"></div></div>
+      <div class="flex-1 flex flex-col items-center gap-1"><span class="text-xs num">85</span><div class="w-full bg-brand-100 rounded-t" style="height:85%"></div></div>
+      <div class="flex-1 flex flex-col items-center gap-1"><span class="text-xs num">95</span><div class="w-full bg-brand-100 rounded-t" style="height:95%"></div></div>
+      <div class="flex-1 flex flex-col items-center gap-1"><span class="text-xs num font-bold">80</span><div class="w-full bg-brand-700 rounded-t" style="height:80%"></div></div>
+    </div></div>
+  <div class="flex gap-2 mt-4 text-sm"><span class="pill bg-brand-700 text-white py-1.5 px-4">الكل</span><span class="pill border border-line bg-white py-1.5 px-4">امتحانات</span><span class="pill border border-line bg-white py-1.5 px-4">واجبات</span></div>
+  <div class="card divide-y divide-line mt-3">
+    <div class="p-4 flex justify-between items-center"><div><div class="font-medium">امتحان الحصة 3</div><div class="text-xs text-ink-muted num">17 ديسمبر</div></div><span class="pill bg-ok-soft text-ok num">8/10</span></div>
+    <div class="p-4 flex justify-between items-center"><div><div class="font-medium">واجب الحصة 2</div><div class="text-xs text-ink-muted num">14 ديسمبر</div></div><span class="pill bg-bad-soft text-bad num">4/10</span></div>
+  </div>
+</div>
+<nav class="tabbar" data-tab="results"></nav></section></div>
+
+<!-- 12 Profile & devices -->
+<div><div class="shot-label">12 · حسابي والأجهزة</div>
+<section class="phone"><div class="scroll px-4 pb-6">
+  <div class="h-14 flex items-center font-bold text-lg">حسابي</div>
+  <div class="card p-4 flex gap-3 items-center"><span class="w-12 h-12 rounded-full bg-brand-50 text-brand-700 font-bold flex items-center justify-center">ي</span><div><div class="font-semibold">يوسف محمد عبد الله</div><div class="text-sm text-ink-muted ltr text-right">0101 *** 4821</div></div></div>
+  <h3 class="font-semibold mt-6 mb-2">أجهزتك <span class="text-ink-muted font-normal text-sm num">(2 من 2)</span></h3>
+  <div class="card divide-y divide-line">
+    <div class="p-4 flex gap-3 items-center"><i data-lucide="smartphone" class="w-5 h-5"></i><div class="flex-1"><div class="font-medium">Samsung A54 · Chrome</div><div class="text-xs text-ok">الجهاز ده · شغال دلوقتي</div></div></div>
+    <div class="p-4 flex gap-3 items-center"><i data-lucide="laptop" class="w-5 h-5"></i><div class="flex-1"><div class="font-medium">Windows · Edge</div><div class="text-xs text-ink-muted num">آخر مرة: 12 ديسمبر</div></div></div>
+  </div>
+  <p class="help mt-2">عشان تغيّر جهاز، كلّم المدرس.</p>
+  <h3 class="font-semibold mt-6 mb-2">تقرير ولي الأمر</h3>
+  <div class="card p-4"><p class="text-sm text-ink-muted leading-6">ابعت اللينك ده لولي أمرك عشان يشوف حضورك ودرجاتك. اللينك بيخلص بعد 30 يوم.</p>
+    <div class="flex gap-2 mt-3"><input class="input ltr text-sm h-11" value="…/parent/8fK2-x9Qa" readonly /><a class="btn btn-secondary btn-sm h-11"><i data-lucide="copy" class="w-4 h-4"></i></a></div>
+    <a class="text-sm text-bad font-semibold mt-3 inline-block">الغي اللينك</a></div>
+  <div class="card divide-y divide-line mt-6 text-sm">
+    <a class="p-4 flex justify-between items-center">غيّر كلمة السر<i data-lucide="chevron-left" class="w-4 h-4"></i></a>
+    <a class="p-4 flex justify-between items-center">سياسة الخصوصية<i data-lucide="chevron-left" class="w-4 h-4"></i></a>
+    <a class="p-4 flex justify-between items-center text-bad">اطلب مسح حسابي<i data-lucide="chevron-left" class="w-4 h-4"></i></a>
+    <a class="p-4 flex justify-between items-center">خروج<i data-lucide="log-out" class="w-4 h-4"></i></a>
+  </div>
+</div>
+<nav class="tabbar" data-tab="me"></nav></section></div>
+
+<!-- 13 Parent report -->
+<div><div class="shot-label">13 · تقرير ولي الأمر (من غير حساب)</div>
+<section class="phone"><div class="scroll px-4 pb-6">
+  <div class="h-14 flex items-center justify-between"><span class="font-bold">أ. أحمد سالم</span><span class="pill bg-canvas border border-line">للقراءة بس</span></div>
+  <h2 class="text-xl font-bold mt-2">تقرير يوسف محمد</h2>
+  <p class="text-sm text-ink-muted num">تالتة ثانوي · آخر تحديث النهارده 4:30 م</p>
+  <div class="grid grid-cols-2 gap-2 mt-4">
+    <div class="card p-4"><div class="text-xs text-ink-muted">حصص اتفرج عليها</div><div class="text-2xl font-bold num mt-1">14 <span class="text-sm text-ink-muted">من 20</span></div></div>
+    <div class="card p-4"><div class="text-xs text-ink-muted">متوسط الدرجات</div><div class="text-2xl font-bold num mt-1">82%</div></div>
+    <div class="card p-4"><div class="text-xs text-ink-muted">واجبات اتسلمت</div><div class="text-2xl font-bold num mt-1">7 <span class="text-sm text-ink-muted">من 8</span></div></div>
+    <div class="card p-4"><div class="text-xs text-ink-muted">آخر دخول</div><div class="text-lg font-bold mt-1">امبارح</div></div>
+  </div>
+  <h3 class="font-semibold mt-6 mb-2">نقط محتاجة متابعة</h3>
+  <div class="card divide-y divide-line text-sm">
+    <div class="p-3 flex justify-between"><span>التوصيل على التوازي</span><span class="text-bad num">45%</span></div>
+    <div class="p-3 flex justify-between"><span>حساب التيار</span><span class="text-warn num">60%</span></div>
+  </div>
+  <h3 class="font-semibold mt-6 mb-2">آخر الدرجات</h3>
+  <div class="card divide-y divide-line text-sm">
+    <div class="p-3 flex justify-between"><span>امتحان الحصة 3</span><span class="num font-semibold">8/10</span></div>
+    <div class="p-3 flex justify-between"><span>واجب الحصة 2</span><span class="num font-semibold text-bad">4/10</span></div>
+    <div class="p-3 flex justify-between"><span>امتحان الحصة 2</span><span class="num font-semibold">9/10</span></div>
+  </div>
+  <p class="text-xs text-ink-muted mt-6 leading-5">اللينك ده خاص بيك. لو حد تاني وصله، اطلب من ابنك يلغيه من صفحة حسابه.</p>
+</div></section></div>
+
+</main>
+
+<script>
+  // Bottom tab bar, shared across student screens.
+  const tabs = [['home','house','الرئيسية'],['courses','book-open','كورساتي'],['results','bar-chart-3','نتايجي'],['me','user','حسابي']];
+  document.querySelectorAll('nav.tabbar').forEach(n => {
+    n.innerHTML = tabs.map(([id, icon, label]) =>
+      `<a class="${n.dataset.tab === id ? 'on' : ''}"><i data-lucide="${icon}" class="w-5 h-5"></i>${label}</a>`).join('');
+  });
+  lucide.createIcons();
+  // Moving watermark demo: jumps to a random spot every 3s here (20-40s in the real app).
+  const wm = document.querySelector('[data-wm]'), box = document.getElementById('player');
+  const jump = () => { wm.style.top = (Math.random() * (box.clientHeight - 50) + 8) + 'px'; wm.style.left = (Math.random() * (box.clientWidth - 200) + 8) + 'px'; };
+  jump(); setInterval(jump, 3000);
+</script>
+</body>
+</html>

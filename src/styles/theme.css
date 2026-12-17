@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/*
+ * Base values (defaults = "green-ink" in src/theme/themes.ts; applyTheme()
+ * overwrites them at runtime). Everything else below is derived, so a theme
+ * only needs brand / ink / canvas / surface / line / radius / font.
+ */
+:root {
+  --brand: #0B6E4F;
+  --ink: #1C1A17;
+  --canvas: #FAFAF7;
+  --surface: #FFFFFF;
+  --line: #E7E5DF;
+  --radius: 8px;
+  --font: "IBM Plex Sans Arabic";
+
+  /* Status colors stay fixed so "approved / pending / rejected" always read the same. */
+  --ok: #15803D;
+  --warn: #B45309;
+  --bad: #B91C1C;
+
+  /* Derived shades */
+  --brand-strong: color-mix(in oklab, var(--brand) 82%, black);
+  --brand-soft: color-mix(in oklab, var(--brand) 10%, white);
+  --brand-muted: color-mix(in oklab, var(--brand) 28%, white);
+  --ink-muted: color-mix(in oklab, var(--ink) 64%, var(--canvas));
+  --ok-soft: color-mix(in oklab, var(--ok) 10%, white);
+  --warn-soft: color-mix(in oklab, var(--warn) 10%, white);
+  --bad-soft: color-mix(in oklab, var(--bad) 9%, white);
+}
+
+/* Tailwind utilities that point at the runtime variables (bg-brand, text-ink-muted, rounded-ui ...). */
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-muted: var(--brand-muted);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --radius-ui: var(--radius);
+  --radius-card: calc(var(--radius) + 4px);
+  --font-sans: var(--font), Tahoma, sans-serif;
+}
+
+html {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font), Tahoma, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+body { line-height: 1.6; }
+
+/* Numbers (prices, scores, phones) line up in tables and counters. */
+.num { font-variant-numeric: tabular-nums; }
+
+/* Phone numbers and codes stay left-to-right inside the RTL layout. */
+.ltr { direction: ltr; unicode-bidi: plaintext; }
+
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

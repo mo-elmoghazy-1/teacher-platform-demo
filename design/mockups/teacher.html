@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>شاشات المدرس — تصميم مبدئي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="tokens.js"></script>
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<link rel="stylesheet" href="base.css" />
+</head>
+<body>
+<header class="px-8 pt-8">
+  <a href="index.html" class="text-sm text-brand-700">→ كل الشاشات</a>
+  <h1 class="text-2xl font-bold mt-2">شاشات المدرس (كمبيوتر)</h1>
+  <p class="text-ink-muted text-sm mt-1">الأرقام والأسماء أمثلة بس.</p>
+</header>
+
+<main class="gallery flex-col">
+
+<!-- T01 Overview -->
+<div><div class="shot-label">T01 · نظرة عامة</div>
+<section class="desk"><aside class="sidebar" data-nav="overview"></aside><div class="main p-8">
+  <div class="flex justify-between items-center"><div><h2 class="text-2xl font-bold">صباح الخير، أستاذ أحمد</h2><p class="text-ink-muted text-sm">الأربعاء 17 ديسمبر</p></div><a class="btn btn-primary"><i data-lucide="plus" class="w-5 h-5"></i>حصة جديدة</a></div>
+  <div class="grid grid-cols-4 gap-4 mt-6">
+    <div class="card p-5"><div class="text-sm text-ink-muted">طلبة مشتركين</div><div class="text-3xl font-bold mt-2 num">214</div><div class="text-xs text-ok mt-1 num">+18 الشهر ده</div></div>
+    <div class="card p-5"><div class="text-sm text-ink-muted">دخل ديسمبر</div><div class="text-3xl font-bold mt-2 num">38,400 ج</div><div class="text-xs text-ink-muted mt-1">أكواد 62% · تحويل 38%</div></div>
+    <div class="card p-5 border-warn/40"><div class="text-sm text-ink-muted">تحويلات مستنية</div><div class="text-3xl font-bold mt-2 num text-warn">7</div><a class="text-xs text-brand-700 font-semibold mt-1 inline-block">راجعهم ←</a></div>
+    <div class="card p-5"><div class="text-sm text-ink-muted">بيتفرجوا دلوقتي</div><div class="text-3xl font-bold mt-2 num">23</div><div class="text-xs text-ink-muted mt-1">آخر 5 دقايق</div></div>
+  </div>
+  <div class="grid grid-cols-3 gap-4 mt-6">
+    <div class="card col-span-2"><div class="p-5 font-semibold border-b border-line">أكتر حصص اتشافت الأسبوع ده</div>
+      <table class="t"><thead><tr><th>الحصة</th><th>مشاهدات</th><th>متوسط المشاهدة</th><th>نجاح الامتحان</th></tr></thead><tbody>
+        <tr><td>3. توصيل المقاومات</td><td class="num">186</td><td class="num">78%</td><td class="num">71%</td></tr>
+        <tr><td>2. قانون أوم</td><td class="num">171</td><td class="num">84%</td><td class="num">82%</td></tr>
+        <tr><td>4. قانون كيرشوف</td><td class="num">92</td><td class="num">55%</td><td class="num text-warn">48%</td></tr>
+      </tbody></table></div>
+    <div class="card"><div class="p-5 font-semibold border-b border-line">محتاج انتباهك</div>
+      <ul class="divide-y divide-line text-sm">
+        <li class="p-4 flex gap-3"><i data-lucide="alert-triangle" class="w-5 h-5 text-warn shrink-0"></i>طالب فتح 9 حصص في ساعة من 4 أماكن مختلفة</li>
+        <li class="p-4 flex gap-3"><i data-lucide="smartphone" class="w-5 h-5 text-ink-muted shrink-0"></i>3 طلبات تغيير جهاز</li>
+        <li class="p-4 flex gap-3"><i data-lucide="clock" class="w-5 h-5 text-ink-muted shrink-0"></i>دفعة أكواد "سنتر الهرم" بتخلص بعد 5 أيام</li>
+      </ul></div>
+  </div>
+</div></section></div>
+
+<!-- T02 Courses manager -->
+<div><div class="shot-label">T02 · الكورسات والحصص</div>
+<section class="desk"><aside class="sidebar" data-nav="courses"></aside><div class="main p-8">
+  <div class="flex justify-between items-center"><h2 class="text-2xl font-bold">الكورسات</h2><div class="flex gap-2"><select class="input h-10 w-44"><option>تالتة ثانوي</option></select><a class="btn btn-primary h-10"><i data-lucide="plus" class="w-4 h-4"></i>شهر جديد</a></div></div>
+  <div class="card mt-6"><div class="p-5 flex justify-between items-center border-b border-line"><div><div class="font-semibold">فيزياء تالتة ثانوي</div><div class="text-sm text-ink-muted num">4 شهور · 20 حصة · 142 مشترك</div></div><span class="pill bg-ok-soft text-ok">منشور</span></div>
+    <div class="p-5">
+      <div class="flex justify-between items-center"><div class="font-semibold flex items-center gap-2"><i data-lucide="chevron-down" class="w-4 h-4"></i>ديسمبر <span class="text-sm text-ink-muted font-normal num">· 200 ج · 30 يوم</span></div><a class="btn btn-secondary btn-sm"><i data-lucide="plus" class="w-4 h-4"></i>حصة</a></div>
+      <table class="t mt-3"><thead><tr><th class="w-8"></th><th>الحصة</th><th>الفيديو</th><th>PDF</th><th>امتحان</th><th>الحالة</th><th></th></tr></thead><tbody>
+        <tr><td><i data-lucide="grip-vertical" class="w-4 h-4 text-ink-muted"></i></td><td>1. الكهربية التيارية</td><td><i data-lucide="check" class="w-4 h-4 text-ok"></i></td><td><i data-lucide="check" class="w-4 h-4 text-ok"></i></td><td class="num">10 أسئلة</td><td><span class="pill bg-ok-soft text-ok">منشورة</span></td><td><a class="text-brand-700 font-semibold">تعديل</a></td></tr>
+        <tr><td><i data-lucide="grip-vertical" class="w-4 h-4 text-ink-muted"></i></td><td>2. قانون أوم</td><td><i data-lucide="check" class="w-4 h-4 text-ok"></i></td><td><i data-lucide="check" class="w-4 h-4 text-ok"></i></td><td class="num">10 أسئلة</td><td><span class="pill bg-ok-soft text-ok">منشورة</span></td><td><a class="text-brand-700 font-semibold">تعديل</a></td></tr>
+        <tr><td><i data-lucide="grip-vertical" class="w-4 h-4 text-ink-muted"></i></td><td>5. مراجعة الشهر <span class="pill bg-brand-50 text-brand-700">مجانية</span></td><td><i data-lucide="check" class="w-4 h-4 text-ok"></i></td><td class="text-ink-muted">—</td><td class="text-ink-muted">—</td><td><span class="pill bg-ok-soft text-ok">منشورة</span></td><td><a class="text-brand-700 font-semibold">تعديل</a></td></tr>
+        <tr><td><i data-lucide="grip-vertical" class="w-4 h-4 text-ink-muted"></i></td><td>6. المكثفات</td><td><span class="text-warn text-xs">بيترفع</span></td><td class="text-ink-muted">—</td><td class="text-ink-muted">—</td><td><span class="pill bg-canvas border border-line text-ink-muted">مسودة</span></td><td><a class="text-brand-700 font-semibold">تعديل</a></td></tr>
+      </tbody></table>
+      <div class="font-semibold flex items-center gap-2 mt-6 text-ink-muted"><i data-lucide="chevron-left" class="w-4 h-4"></i>نوفمبر <span class="text-sm font-normal num">· 5 حصص</span></div>
+      <div class="font-semibold flex items-center gap-2 mt-4 text-ink-muted"><i data-lucide="chevron-left" class="w-4 h-4"></i>أكتوبر <span class="text-sm font-normal num">· 5 حصص</span></div>
+    </div></div>
+</div></section></div>
+
+<!-- T03 Lesson editor -->
+<div><div class="shot-label">T03 · تعديل حصة</div>
+<section class="desk"><aside class="sidebar" data-nav="courses"></aside><div class="main p-8">
+  <div class="text-sm text-ink-muted">الكورسات / تالتة ثانوي / ديسمبر</div>
+  <div class="flex justify-between items-center mt-1"><h2 class="text-2xl font-bold">6. المكثفات</h2><div class="flex gap-2"><a class="btn btn-secondary h-10">احفظ مسودة</a><a class="btn btn-primary h-10">انشر</a></div></div>
+  <div class="grid grid-cols-3 gap-6 mt-6">
+    <div class="col-span-2 space-y-4">
+      <div class="card p-5 space-y-4">
+        <div><label class="label">اسم الحصة</label><input class="input" value="المكثفات" /></div>
+        <div><label class="label">رقم الفيديو على Bunny</label><input class="input ltr" value="a1b2c3d4-5e6f-7a8b-9c0d-ef1234567890" /><p class="help">ارفع الفيديو على مكتبة Bunny الأول، وبعدين انسخ رقمه هنا. (الخطوات في دليل المدرس)</p></div>
+        <div class="rounded-lg bg-warn-soft text-warn text-sm p-3 flex gap-2"><i data-lucide="loader" class="w-4 h-4 mt-0.5"></i>الفيديو لسه بيتجهز على Bunny (62%).</div>
+      </div>
+      <div class="card p-5"><label class="label">ملف PDF</label><div class="rounded-lg border-2 border-dashed border-line p-6 text-center text-sm text-ink-muted"><i data-lucide="file-up" class="w-6 h-6 mx-auto"></i><div class="mt-2">اسحب الملف هنا أو اختار</div></div></div>
+    </div>
+    <div class="space-y-4">
+      <div class="card p-5 space-y-4 text-sm">
+        <label class="flex justify-between items-center"><span class="font-medium">حصة مجانية (عرض)</span><input type="checkbox" class="w-5 h-5 accent-brand-700" /></label>
+        <div><label class="label">لازم ينجح في امتحان</label><select class="input"><option>امتحان الحصة 5</option><option>مفيش شرط</option></select></div>
+        <div><label class="label">المدة</label><input class="input num" value="48 دقيقة" disabled /><p class="help">بتتحسب من Bunny.</p></div>
+      </div>
+      <div class="card p-5"><div class="font-semibold">امتحان الحصة</div><p class="text-sm text-ink-muted mt-1">مفيش امتحان لسه.</p><a class="btn btn-secondary btn-sm mt-3"><i data-lucide="plus" class="w-4 h-4"></i>اعمل امتحان</a></div>
+    </div>
+  </div>
+</div></section></div>
+
+<!-- T04 Code generator -->
+<div><div class="shot-label">T04 · الأكواد</div>
+<section class="desk"><aside class="sidebar" data-nav="codes"></aside><div class="main p-8">
+  <h2 class="text-2xl font-bold">الأكواد</h2>
+  <div class="grid grid-cols-3 gap-6 mt-6">
+    <div class="card p-5 space-y-4">
+      <div class="font-semibold">دفعة جديدة</div>
+      <div><label class="label">اسم الدفعة</label><input class="input" value="سنتر الهرم — يناير" /></div>
+      <div><label class="label">الكود بيفتح إيه</label><select class="input"><option>شهر يناير — تالتة ثانوي</option></select></div>
+      <div class="grid grid-cols-2 gap-3"><div><label class="label">العدد</label><input class="input num" value="150" /></div><div><label class="label">مدة الاشتراك</label><input class="input num" value="30 يوم" /></div></div>
+      <div><label class="label">آخر يوم للتفعيل</label><input class="input num" value="2027-01-31" /></div>
+      <a class="btn btn-primary w-full">اعمل 150 كود</a>
+      <p class="help">الأكواد بتتحفظ متشفرة. هتقدر تنزلها مرة واحدة بس بعد ما تتعمل.</p>
+    </div>
+    <div class="card col-span-2"><div class="p-5 font-semibold border-b border-line">الدفعات</div>
+      <table class="t"><thead><tr><th>الدفعة</th><th>بتفتح</th><th>اتستخدم</th><th>آخر يوم</th><th></th></tr></thead><tbody>
+        <tr><td>سنتر الهرم — يناير</td><td>يناير · تالتة</td><td class="num">0 / 150</td><td class="num">31 يناير</td><td class="flex gap-3"><a class="text-brand-700 font-semibold flex items-center gap-1"><i data-lucide="file-spreadsheet" class="w-4 h-4"></i>CSV</a><a class="text-brand-700 font-semibold flex items-center gap-1"><i data-lucide="printer" class="w-4 h-4"></i>كروت PDF</a></td></tr>
+        <tr><td>مكتبة النور — ديسمبر</td><td>ديسمبر · تالتة</td><td><div class="flex items-center gap-2"><div class="w-20 h-1.5 bg-line rounded-full"><div class="h-full w-[84%] bg-brand-700 rounded-full"></div></div><span class="num">84 / 100</span></div></td><td class="num text-warn">22 ديسمبر</td><td><a class="text-bad font-semibold">وقّف الباقي</a></td></tr>
+        <tr><td>سنتر الهرم — ديسمبر</td><td>ديسمبر · تالتة</td><td class="num">150 / 150</td><td class="num text-ink-muted">خلصت</td><td></td></tr>
+      </tbody></table></div>
+  </div>
+</div></section></div>
+
+<!-- T05 Payments queue -->
+<div><div class="shot-label">T05 · مراجعة التحويلات</div>
+<section class="desk"><aside class="sidebar" data-nav="payments"></aside><div class="main flex">
+  <div class="flex-1 p-8 border-l border-line">
+    <div class="flex justify-between items-center"><h2 class="text-2xl font-bold">التحويلات</h2><div class="flex gap-2 text-sm"><span class="pill bg-brand-700 text-white py-1.5 px-4">مستنية <span class="num">7</span></span><span class="pill border border-line bg-white py-1.5 px-4">اتقبلت</span><span class="pill border border-line bg-white py-1.5 px-4">اترفضت</span></div></div>
+    <div class="card mt-6 divide-y divide-line">
+      <div class="p-4 flex gap-4 items-center bg-brand-50"><div class="flex-1"><div class="font-medium">يوسف محمد عبد الله</div><div class="text-xs text-ink-muted num">يناير · إنستا باي · من ساعتين</div></div><div class="font-bold num">200 ج</div></div>
+      <div class="p-4 flex gap-4 items-center"><div class="flex-1"><div class="font-medium">مريم أشرف</div><div class="text-xs text-ink-muted num">يناير · فودافون كاش · من 3 ساعات</div></div><div class="font-bold num">200 ج</div></div>
+      <div class="p-4 flex gap-4 items-center"><div class="flex-1"><div class="font-medium">عمر خالد</div><div class="text-xs text-ink-muted num">الحصة 6 · إنستا باي · امبارح</div></div><div class="font-bold num">60 ج</div></div>
+    </div>
+  </div>
+  <div class="w-[460px] p-8 bg-white">
+    <div class="font-semibold text-lg">يوسف محمد عبد الله</div>
+    <div class="text-sm text-ink-muted ltr text-right num">0101 *** 4821</div>
+    <dl class="grid grid-cols-2 gap-y-3 text-sm mt-5"><dt class="text-ink-muted">عايز</dt><dd>شهر يناير — تالتة</dd><dt class="text-ink-muted">المبلغ</dt><dd class="num font-semibold">200 ج</dd><dt class="text-ink-muted">الطريقة</dt><dd>إنستا باي</dd><dt class="text-ink-muted">رقم العملية</dt><dd class="ltr text-right num">IP-58201933</dd></dl>
+    <div class="mt-5 h-64 rounded-card bg-[#E4E2DC] flex items-center justify-center text-sm text-ink-muted"><i data-lucide="image" class="w-5 h-5 ml-2"></i>صورة الإيصال (لينك بيخلص بعد 5 دقايق)</div>
+    <div class="grid grid-cols-2 gap-2 mt-5"><a class="btn btn-primary"><i data-lucide="check" class="w-5 h-5"></i>قبول</a><a class="btn btn-secondary text-bad">رفض</a></div>
+    <div class="mt-3"><label class="label">سبب الرفض (لازم لو هترفض)</label><input class="input" placeholder="مثلًا: الإيصال مش واضح" /></div>
+  </div>
+</div></section></div>
+
+<!-- T06 Students list -->
+<div><div class="shot-label">T06 · الطلبة</div>
+<section class="desk"><aside class="sidebar" data-nav="students"></aside><div class="main p-8">
+  <div class="flex justify-between items-center"><h2 class="text-2xl font-bold">الطلبة <span class="text-ink-muted text-lg num">214</span></h2><div class="flex gap-2"><div class="relative"><i data-lucide="search" class="w-4 h-4 absolute right-3 top-3 text-ink-muted"></i><input class="input h-10 w-72 pr-9" placeholder="اسم أو رقم موبايل" /></div><select class="input h-10 w-40"><option>كل الصفوف</option></select><select class="input h-10 w-40"><option>كل الحالات</option></select></div></div>
+  <div class="card mt-6"><table class="t"><thead><tr><th>الطالب</th><th>الصف</th><th>الاشتراك</th><th>آخر دخول</th><th>متوسط</th><th>أجهزة</th><th>الحالة</th></tr></thead><tbody>
+    <tr><td><div class="font-medium">يوسف محمد عبد الله</div><div class="text-xs text-ink-muted ltr text-right num">0101 *** 4821</div></td><td>تالتة</td><td>ديسمبر <span class="text-xs text-ink-muted num">لحد 31/12</span></td><td>امبارح</td><td class="num">82%</td><td class="num">2/2</td><td><span class="pill bg-ok-soft text-ok">شغال</span></td></tr>
+    <tr><td><div class="font-medium">مريم أشرف</div><div class="text-xs text-ink-muted ltr text-right num">0112 *** 0937</div></td><td>تالتة</td><td>ديسمبر</td><td>النهارده</td><td class="num">91%</td><td class="num">1/2</td><td><span class="pill bg-ok-soft text-ok">شغال</span></td></tr>
+    <tr><td><div class="font-medium">عمر خالد</div><div class="text-xs text-ink-muted ltr text-right num">0128 *** 5512</div></td><td>تانية</td><td class="text-warn">خلص 30/11</td><td>من 18 يوم</td><td class="num">64%</td><td class="num">2/2</td><td><span class="pill bg-canvas border border-line text-ink-muted">مش مشترك</span></td></tr>
+    <tr><td><div class="font-medium">أحمد سمير</div><div class="text-xs text-ink-muted ltr text-right num">0100 *** 2281</div></td><td>تالتة</td><td>ديسمبر</td><td>من 3 أيام</td><td class="num">70%</td><td class="num">2/2</td><td><span class="pill bg-bad-soft text-bad">موقوف</span></td></tr>
+  </tbody></table></div>
+</div></section></div>
+
+<!-- T07 Student detail -->
+<div><div class="shot-label">T07 · تفاصيل طالب</div>
+<section class="desk"><aside class="sidebar" data-nav="students"></aside><div class="main p-8">
+  <div class="text-sm text-ink-muted">الطلبة /</div>
+  <div class="flex justify-between items-start mt-1"><div><h2 class="text-2xl font-bold">يوسف محمد عبد الله</h2><p class="text-sm text-ink-muted num">تالتة ثانوي · سجّل 3 أكتوبر · ولي الأمر <span class="ltr inline-block">0122 *** 7710</span></p></div>
+    <div class="flex gap-2"><a class="btn btn-secondary h-10"><i data-lucide="download" class="w-4 h-4"></i>صدّر بياناته</a><a class="btn btn-secondary h-10 text-bad"><i data-lucide="ban" class="w-4 h-4"></i>وقّف الحساب</a></div></div>
+  <div class="grid grid-cols-3 gap-6 mt-6">
+    <div class="card"><div class="p-5 flex justify-between items-center border-b border-line"><span class="font-semibold">الأجهزة <span class="num text-ink-muted">2/2</span></span><a class="text-sm text-brand-700 font-semibold">امسح الأجهزة</a></div>
+      <div class="divide-y divide-line text-sm"><div class="p-4"><div class="font-medium">Samsung A54 · Chrome</div><div class="text-xs text-ok">شغال دلوقتي</div></div><div class="p-4"><div class="font-medium">Windows · Edge</div><div class="text-xs text-ink-muted num">12 ديسمبر</div></div></div></div>
+    <div class="card"><div class="p-5 font-semibold border-b border-line flex justify-between">الاشتراكات<a class="text-sm text-brand-700">+ إضافة يدوي</a></div>
+      <div class="divide-y divide-line text-sm"><div class="p-4 flex justify-between"><span>ديسمبر</span><span class="text-ink-muted">كود · لحد 31/12</span></div><div class="p-4 flex justify-between"><span>نوفمبر</span><span class="text-ink-muted">تحويل · خلص</span></div></div></div>
+    <div class="card"><div class="p-5 font-semibold border-b border-line">آخر الدرجات</div>
+      <div class="divide-y divide-line text-sm"><div class="p-4 flex justify-between"><span>امتحان الحصة 3</span><span class="num font-semibold">8/10</span></div><div class="p-4 flex justify-between"><span>واجب الحصة 2</span><span class="num font-semibold text-bad">4/10</span></div><div class="p-4 flex justify-between"><span>امتحان الحصة 2</span><span class="num font-semibold">9/10</span></div></div></div>
+  </div>
+  <div class="card mt-6"><div class="p-5 font-semibold border-b border-line">المشاهدة</div>
+    <table class="t"><thead><tr><th>الحصة</th><th>اتفرج</th><th>آخر مرة</th></tr></thead><tbody>
+      <tr><td>3. توصيل المقاومات</td><td class="num">40%</td><td>النهارده</td></tr><tr><td>2. قانون أوم</td><td class="num">100%</td><td class="num">14 ديسمبر</td></tr></tbody></table></div>
+</div></section></div>
+
+<!-- T08 Quiz builder -->
+<div><div class="shot-label">T08 · عمل امتحان</div>
+<section class="desk"><aside class="sidebar" data-nav="quizzes"></aside><div class="main p-8">
+  <div class="flex justify-between items-center"><h2 class="text-2xl font-bold">امتحان الحصة 3</h2><div class="flex gap-2"><a class="btn btn-secondary h-10">معاينة كطالب</a><a class="btn btn-primary h-10">احفظ</a></div></div>
+  <div class="grid grid-cols-3 gap-6 mt-6">
+    <div class="col-span-2 space-y-4">
+      <div class="card p-5">
+        <div class="flex justify-between items-center"><span class="font-semibold num">سؤال 4</span><div class="flex gap-3 text-ink-muted"><i data-lucide="image-plus" class="w-5 h-5"></i><i data-lucide="copy" class="w-5 h-5"></i><i data-lucide="trash-2" class="w-5 h-5"></i></div></div>
+        <textarea class="input h-24 py-3 mt-3">مقاومتين 4 أوم و6 أوم متوصلين على التوازي. المقاومة المكافئة تساوي:</textarea>
+        <div class="space-y-2 mt-4">
+          <div class="flex gap-3 items-center"><input type="radio" name="c" class="w-5 h-5 accent-brand-700" /><input class="input h-11" value="10 أوم" /></div>
+          <div class="flex gap-3 items-center"><input type="radio" name="c" class="w-5 h-5 accent-brand-700" checked /><input class="input h-11 border-ok bg-ok-soft" value="2.4 أوم" /><span class="text-xs text-ok whitespace-nowrap">الإجابة الصح</span></div>
+          <div class="flex gap-3 items-center"><input type="radio" name="c" class="w-5 h-5 accent-brand-700" /><input class="input h-11" value="5 أوم" /></div>
+          <div class="flex gap-3 items-center"><input type="radio" name="c" class="w-5 h-5 accent-brand-700" /><input class="input h-11" value="24 أوم" /></div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 mt-4"><div><label class="label">الموضوع</label><input class="input h-11" value="التوصيل على التوازي" /></div><div><label class="label">الدرجة</label><input class="input h-11 num" value="1" /></div></div>
+      </div>
+      <a class="btn btn-secondary w-full border-dashed"><i data-lucide="plus" class="w-4 h-4"></i>سؤال اختيار من متعدد</a>
+      <a class="btn btn-secondary w-full border-dashed"><i data-lucide="plus" class="w-4 h-4"></i>سؤال صح وغلط</a>
+    </div>
+    <div class="card p-5 space-y-4 text-sm h-fit">
+      <div class="font-semibold">الإعدادات</div>
+      <div><label class="label">النوع</label><select class="input"><option>امتحان حصة</option><option>واجب</option><option>امتحان شهر</option></select></div>
+      <div class="grid grid-cols-2 gap-3"><div><label class="label">الوقت</label><input class="input num" value="15 دقيقة" /></div><div><label class="label">المحاولات</label><input class="input num" value="2" /></div></div>
+      <div><label class="label">يفتح</label><input class="input num" value="2026-12-17 18:00" /></div>
+      <div><label class="label">يقفل</label><input class="input num" value="2026-12-20 23:59" /></div>
+      <label class="flex justify-between items-center"><span>رتّب الأسئلة والاختيارات عشوائي</span><input type="checkbox" checked class="w-5 h-5 accent-brand-700" /></label>
+      <label class="flex justify-between items-center"><span>اعرض الإجابات بعد ما يقفل</span><input type="checkbox" checked class="w-5 h-5 accent-brand-700" /></label>
+    </div>
+  </div>
+</div></section></div>
+
+<!-- T09 Announcements -->
+<div><div class="shot-label">T09 · الإعلانات</div>
+<section class="desk"><aside class="sidebar" data-nav="news"></aside><div class="main p-8">
+  <h2 class="text-2xl font-bold">الإعلانات</h2>
+  <div class="grid grid-cols-3 gap-6 mt-6">
+    <div class="card p-5 space-y-4">
+      <div class="font-semibold">إعلان جديد</div>
+      <div><label class="label">لمين</label><select class="input"><option>تالتة ثانوي</option><option>كل الصفوف</option></select></div>
+      <div><label class="label">العنوان</label><input class="input" value="تغيير ميعاد المراجعة" /></div>
+      <div><label class="label">الرسالة</label><textarea class="input h-32 py-3">حصة المراجعة يوم الجمعة الساعة 6 بدل 8. الواجب لازم يتحل قبلها.</textarea></div>
+      <a class="btn btn-primary w-full">انشر</a>
+    </div>
+    <div class="col-span-2 space-y-3">
+      <div class="card p-5"><div class="flex justify-between"><span class="font-semibold">تغيير ميعاد المراجعة</span><span class="text-xs text-ink-muted">امبارح · تالتة</span></div><p class="text-sm text-ink-muted mt-2">حصة المراجعة يوم الجمعة الساعة 6 بدل 8…</p></div>
+      <div class="card p-5"><div class="flex justify-between"><span class="font-semibold">أكواد يناير نزلت السنتر</span><span class="text-xs text-ink-muted num">12 ديسمبر · الكل</span></div><p class="text-sm text-ink-muted mt-2">تقدر تشتري كود شهر يناير من سنتر الهرم ومكتبة النور.</p></div>
+    </div>
+  </div>
+</div></section></div>
+
+<!-- T10 Audit log -->
+<div><div class="shot-label">T10 · سجل العمليات</div>
+<section class="desk"><aside class="sidebar" data-nav="audit"></aside><div class="main p-8">
+  <div class="flex justify-between items-center"><h2 class="text-2xl font-bold">سجل العمليات</h2><div class="flex gap-2"><select class="input h-10 w-44"><option>كل العمليات</option></select><input class="input h-10 w-44 num" value="آخر 7 أيام" /></div></div>
+  <p class="text-sm text-ink-muted mt-1">كل حاجة اتعملت من حساب المدرس بتتسجل هنا ومينفعش تتمسح.</p>
+  <div class="card mt-6"><table class="t"><thead><tr><th>الوقت</th><th>مين</th><th>العملية</th><th>على</th><th>تفاصيل</th></tr></thead><tbody>
+    <tr><td class="num">17/12 · 14:22</td><td>أ. أحمد</td><td><span class="pill bg-ok-soft text-ok">قبول تحويل</span></td><td>يوسف محمد</td><td class="text-ink-muted num">يناير · 200 ج</td></tr>
+    <tr><td class="num">17/12 · 11:05</td><td>أ. أحمد</td><td><span class="pill bg-brand-50 text-brand-700">عمل أكواد</span></td><td>سنتر الهرم — يناير</td><td class="text-ink-muted num">150 كود</td></tr>
+    <tr><td class="num">16/12 · 21:40</td><td>أ. أحمد</td><td><span class="pill bg-warn-soft text-warn">مسح أجهزة</span></td><td>مريم أشرف</td><td class="text-ink-muted">طلبت تغيير موبايل</td></tr>
+    <tr><td class="num">16/12 · 19:12</td><td>أ. أحمد</td><td><span class="pill bg-bad-soft text-bad">رفض تحويل</span></td><td>عمر خالد</td><td class="text-ink-muted">الإيصال مش واضح</td></tr>
+    <tr><td class="num">16/12 · 09:30</td><td>أ. أحمد</td><td><span class="pill bg-canvas border border-line">تعديل حصة</span></td><td>6. المكثفات</td><td class="text-ink-muted">غيّر رقم الفيديو</td></tr>
+  </tbody></table></div>
+</div></section></div>
+
+</main>
+
+<script>
+  // Teacher sidebar, shared across desktop screens (RTL: sits on the right).
+  const nav = [['overview','layout-dashboard','نظرة عامة'],['courses','book-open','الكورسات'],['codes','ticket','الأكواد'],['payments','wallet','التحويلات'],['students','users','الطلبة'],['quizzes','clipboard-list','الامتحانات'],['news','megaphone','الإعلانات'],['audit','scroll-text','سجل العمليات'],['settings','settings','الإعدادات']];
+  document.querySelectorAll('aside.sidebar').forEach(a => {
+    a.innerHTML = `<div class="px-3 pb-5 mb-2 border-b border-line"><div class="font-bold text-lg">أ. أحمد سالم</div><div class="text-xs text-ink-muted">لوحة المدرس</div></div>` +
+      nav.map(([id, icon, label]) => `<a class="${a.dataset.nav === id ? 'on' : ''}"><i data-lucide="${icon}" class="w-5 h-5"></i>${label}${id === 'payments' ? '<span class="mr-auto pill bg-warn-soft text-warn num">7</span>' : ''}</a>`).join('') +
+      `<div class="mt-auto px-3 pt-4 border-t border-line text-xs text-ink-muted flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-ok"></i>التحقق بخطوتين شغال</div>`;
+  });
+  lucide.createIcons();
+</script>
+</body>
+</html>

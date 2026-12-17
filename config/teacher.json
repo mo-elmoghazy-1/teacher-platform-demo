@@ -1,0 +1,35 @@
+{
+  "_note": "PLACEHOLDER values. Replace every field marked TODO once the owner confirms them. The app will read branding and prices from this file, so changing it here changes the whole site.",
+  "teacher": {
+    "name": "مستر أحمد سالم",
+    "name_todo": true,
+    "subject": "الفيزياء",
+    "subject_todo": true,
+    "photo": null,
+    "logo": null
+  },
+  "grades": [
+    { "id": "g1", "label": "الصف الأول الثانوي" },
+    { "id": "g2", "label": "الصف الثاني الثانوي" },
+    { "id": "g3", "label": "الصف الثالث الثانوي" }
+  ],
+  "grades_todo": true,
+  "pricing": {
+    "_todo": true,
+    "currency": "EGP",
+    "monthly_egp": 200,
+    "single_lesson_egp": 60,
+    "term_egp": 750,
+    "default_access_days": 30
+  },
+  "payments": {
+    "_todo": true,
+    "instapay_handle": "teacher@instapay",
+    "vodafone_cash_number": "010XXXXXXXX"
+  },
+  "brand": {
+    "primary": "#0B6E4F",
+    "font": "IBM Plex Sans Arabic"
+  },
+  "domain": null
+}

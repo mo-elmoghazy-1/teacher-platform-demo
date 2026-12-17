@@ -1,0 +1,32 @@
+/* Gallery chrome + small shared pieces for the mockups. */
+body { font-family: "IBM Plex Sans Arabic", Tahoma, sans-serif; background: #EFEEE9; color: #1C1A17; }
+.gallery { display: flex; flex-wrap: wrap; gap: 40px; padding: 32px; align-items: flex-start; }
+.shot-label { font-size: 13px; font-weight: 600; color: #6B675F; margin-bottom: 8px; }
+.phone { width: 390px; height: 844px; background: #FAFAF7; border: 1px solid #D9D6CE; border-radius: 28px; overflow: hidden; position: relative; display: flex; flex-direction: column; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+.phone .scroll { flex: 1; overflow-y: auto; }
+.desk { width: 1280px; height: 800px; background: #FAFAF7; border: 1px solid #D9D6CE; border-radius: 12px; overflow: hidden; display: flex; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+.desk .main { flex: 1; overflow-y: auto; }
+.ltr { direction: ltr; text-align: left; unicode-bidi: plaintext; }
+.num { font-variant-numeric: tabular-nums; }
+.card { background: #fff; border: 1px solid #E7E5DF; border-radius: 12px; }
+.btn { height: 48px; border-radius: 8px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 16px; }
+.btn-primary { background: #0B6E4F; color: #fff; }
+.btn-primary:hover { background: #085A40; }
+.btn-secondary { background: #fff; border: 1px solid #E7E5DF; color: #1C1A17; }
+.btn-sm { height: 36px; font-size: 14px; padding: 0 12px; }
+.input { height: 48px; width: 100%; border: 1px solid #E7E5DF; border-radius: 8px; background: #fff; padding: 0 14px; }
+.input:focus { outline: 2px solid #0B6E4F; outline-offset: -1px; }
+.label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+.help { font-size: 12px; color: #6B675F; margin-top: 4px; }
+.pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 999px; }
+.tabbar { height: 64px; border-top: 1px solid #E7E5DF; background: #fff; display: grid; grid-template-columns: repeat(4, 1fr); }
+.tabbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; color: #6B675F; }
+.tabbar a.on { color: #0B6E4F; font-weight: 600; }
+.sidebar { width: 248px; background: #fff; border-left: 1px solid #E7E5DF; display: flex; flex-direction: column; padding: 20px 12px; gap: 2px; }
+.sidebar a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; font-size: 14px; color: #3D3A35; }
+.sidebar a.on { background: #E8F3EE; color: #0B6E4F; font-weight: 600; }
+table.t { width: 100%; font-size: 14px; border-collapse: collapse; }
+table.t th { text-align: right; font-weight: 600; color: #6B675F; font-size: 12px; padding: 10px 12px; border-bottom: 1px solid #E7E5DF; background: #FAFAF7; }
+table.t td { padding: 12px; border-bottom: 1px solid #F0EEE9; }
+.wm { position: absolute; color: rgba(255,255,255,.35); font-size: 12px; font-weight: 600; pointer-events: none; transition: top .6s, left .6s; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .wm { transition: none; } }

@@ -1,73 +1,99 @@
-import { createBrowserRouter } from 'react-router';
+import { Outlet, ScrollRestoration, createBrowserRouter } from 'react-router';
 import { PublicLayout } from './layouts/PublicLayout';
 import { FocusLayout, StudentLayout } from './layouts/StudentLayout';
 import { Landing } from './pages/public/Landing';
 import { Login, Signup } from './pages/public/Auth';
-import { NotFound, Placeholder } from './pages/Placeholder';
+import { ParentReport } from './pages/public/ParentReport';
+import { Privacy, Reset } from './pages/public/Static';
+import { NotFound } from './pages/Placeholder';
+import { CoursePage, LessonPage, MePage, PayPage, QuizPage, QuizResultPage, RedeemPage, ResultsPage, StudentHome } from './pages/student/StudentPages';
 import { Skeleton } from './components/ui';
+import { DemoBar } from './demo/DemoBar';
 
 /*
- * Route map. Access rules (logged in, student vs teacher) are added in phase 4;
- * today every page opens so the owner can click through the skeleton.
- * The teacher area and the /ui gallery are lazy-loaded so students' phones
- * never download that code.
+ * Route map. This is the client-demo build: every page opens without logging
+ * in and shows fake data. Access rules (student vs teacher) come in phase 4.
+ * The teacher area and /ui are lazy-loaded so students' phones never download them.
  */
-export const router = createBrowserRouter([
-  {
-    Component: PublicLayout,
-    children: [
-      { path: '/', Component: Landing },
-      { path: '/login', Component: Login },
-      { path: '/signup', Component: Signup },
-      { path: '/reset', element: <Pad><Placeholder title="نسيت كلمة السر" phase={4} /></Pad> },
-      { path: '/privacy', element: <Pad><Placeholder title="سياسة الخصوصية" phase={4} note="هتتكتب بالعربي ومعاها رقم نسخة، وكل موافقة بتتسجل بالنسخة بتاعتها." /></Pad> },
-      { path: '/parent/:token', element: <Pad><Placeholder title="تقرير ولي الأمر" phase={7} /></Pad> },
-    ],
-  },
-  {
-    path: '/app',
-    Component: StudentLayout,
-    children: [
-      { index: true, element: <Placeholder title="الرئيسية" phase={5} /> },
-      { path: 'courses', element: <Placeholder title="كورساتي" phase={5} /> },
-      { path: 'courses/:courseId', element: <Placeholder title="صفحة الكورس" phase={5} /> },
-      { path: 'lessons/:lessonId', element: <Placeholder title="صفحة الحصة" phase={5} /> },
-      { path: 'redeem', element: <Placeholder title="تفعيل كود" phase={6} /> },
-      { path: 'pay', element: <Placeholder title="الدفع بالتحويل" phase={6} /> },
-      { path: 'results', element: <Placeholder title="نتايجي" phase={7} /> },
-      { path: 'me', element: <Placeholder title="حسابي" phase={4} /> },
-    ],
-  },
-  {
-    path: '/app/quiz/:quizId',
-    Component: FocusLayout,
-    children: [{ index: true, element: <div className="p-4"><Placeholder title="الامتحان" phase={7} /></div> }],
-  },
-  {
-    path: '/teacher',
-    HydrateFallback: PageLoading,
-    lazy: { Component: async () => (await import('./layouts/TeacherLayout')).TeacherLayout },
-    children: [
-      { index: true, element: <Placeholder title="نظرة عامة" phase={8} /> },
-      { path: 'courses', element: <Placeholder title="الكورسات" phase={5} /> },
-      { path: 'codes', element: <Placeholder title="الأكواد" phase={6} /> },
-      { path: 'payments', element: <Placeholder title="التحويلات" phase={6} /> },
-      { path: 'students', element: <Placeholder title="الطلبة" phase={8} /> },
-      { path: 'students/:studentId', element: <Placeholder title="تفاصيل طالب" phase={8} /> },
-      { path: 'quizzes', element: <Placeholder title="الامتحانات" phase={7} /> },
-      { path: 'news', element: <Placeholder title="الإعلانات" phase={8} /> },
-      { path: 'audit', element: <Placeholder title="سجل العمليات" phase={8} /> },
-      { path: 'settings', element: <Placeholder title="الإعدادات" phase={8} /> },
-    ],
-  },
-  // Component library + theme playground (hidden from production later).
-  { path: '/ui', HydrateFallback: PageLoading, lazy: { Component: async () => (await import('./pages/UiGallery')).UiGallery } },
-  { path: '*', Component: NotFound },
-]);
+const teacher = (name: keyof typeof import('./pages/teacher/TeacherPages')) => ({
+  lazy: { Component: async () => (await import('./pages/teacher/TeacherPages'))[name] },
+});
 
-function Pad({ children }: { children: React.ReactNode }) {
-  return <div className="mx-auto max-w-lg px-4 py-10">{children}</div>;
+function Root() {
+  return (
+    <>
+      <DemoBar />
+      <Outlet />
+      <ScrollRestoration />
+    </>
+  );
 }
+
+export const router = createBrowserRouter(
+  [
+    {
+      Component: Root,
+      HydrateFallback: PageLoading,
+      children: [
+        {
+          Component: PublicLayout,
+          children: [
+            { path: '/', Component: Landing },
+            { path: '/login', Component: Login },
+            { path: '/signup', Component: Signup },
+            { path: '/reset', Component: Reset },
+            { path: '/privacy', Component: Privacy },
+          ],
+        },
+        { path: '/parent/:token', Component: ParentReport },
+        {
+          path: '/app',
+          Component: StudentLayout,
+          children: [
+            { index: true, Component: StudentHome },
+            { path: 'courses', Component: CoursePage },
+            { path: 'lessons/:lessonId', Component: LessonPage },
+            { path: 'redeem', Component: RedeemPage },
+            { path: 'pay', Component: PayPage },
+            { path: 'results', Component: ResultsPage },
+            { path: 'me', Component: MePage },
+          ],
+        },
+        {
+          path: '/app/quiz/:quizId',
+          Component: FocusLayout,
+          children: [
+            { index: true, Component: QuizPage },
+            { path: 'result', Component: QuizResultPage },
+          ],
+        },
+        {
+          path: '/teacher',
+          lazy: { Component: async () => (await import('./layouts/TeacherLayout')).TeacherLayout },
+          children: [
+            { index: true, ...teacher('TeacherOverview') },
+            { path: 'courses', ...teacher('TeacherCourses') },
+            { path: 'courses/lesson/:lessonId', ...teacher('LessonEditor') },
+            { path: 'codes', ...teacher('CodesPage') },
+            { path: 'payments', ...teacher('PaymentsPage') },
+            { path: 'students', ...teacher('StudentsPage') },
+            { path: 'students/:studentId', ...teacher('StudentDetail') },
+            { path: 'quizzes', ...teacher('QuizzesList') },
+            { path: 'quizzes/:quizId', ...teacher('QuizBuilder') },
+            { path: 'news', ...teacher('NewsPage') },
+            { path: 'audit', ...teacher('AuditPage') },
+            { path: 'settings', ...teacher('SettingsPage') },
+          ],
+        },
+        // Component library + theme playground.
+        { path: '/ui', lazy: { Component: async () => (await import('./pages/UiGallery')).UiGallery } },
+        { path: '*', Component: NotFound },
+      ],
+    },
+  ],
+  // GitHub Pages serves the site under /<repo>/; Vite's BASE_URL carries that prefix.
+  { basename: import.meta.env.BASE_URL.replace(/\/$/, '') || '/' },
+);
 
 /** Shown for a moment while a lazy-loaded area (teacher, /ui) downloads. */
 function PageLoading() {

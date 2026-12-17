@@ -1,21 +1,53 @@
-﻿{
+{
   "version": "0.0.1",
   "configurations": [
     {
       "name": "app",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
       "port": 5173
     },
     {
-      "name": "dist-with-headers", "runtimeExecutable": "node", "runtimeArgs": ["scripts/serve-dist.mjs", "dist", "8788"], "port": 8788
+      "name": "dist-with-headers",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "scripts/serve-dist.mjs",
+        "dist",
+        "8788"
+      ],
+      "port": 8788
     },
     {
       "name": "mockups",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["--yes", "http-server", "design/mockups", "-a", "127.0.0.1", "-p", "5180", "-c-1"],
+      "runtimeArgs": [
+        "--yes",
+        "http-server",
+        "design/mockups",
+        "-a",
+        "127.0.0.1",
+        "-p",
+        "5180",
+        "-c-1"
+      ],
       "port": 5180
+    },
+    {
+      "name": "pages-test",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "--yes",
+        "http-server",
+        "C:/Users/Lapstore/AppData/Local/Temp/claude/s/720974943651/scratchpad/site",
+        "-p",
+        "5190",
+        "-c-1",
+        "--silent"
+      ],
+      "port": 5190
     }
   ]
 }
-

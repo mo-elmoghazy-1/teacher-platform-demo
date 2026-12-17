@@ -50,10 +50,10 @@ export function TeacherLayout() {
             </NavLink>
           ))}
         </nav>
-        {/* Becomes a real status once Supabase MFA is wired in phase 4. */}
+        {/* Demo: real status once Supabase MFA is wired in phase 4. */}
         <div className="mt-auto flex items-center gap-2 border-t border-line px-3 pt-4 text-xs text-ink-muted">
-          <ShieldCheck className="size-4" aria-hidden />
-          التحقق بخطوتين: هيتفعل في مرحلة الدخول
+          <ShieldCheck className="size-4 text-ok" aria-hidden />
+          التحقق بخطوتين شغال
         </div>
       </aside>
 

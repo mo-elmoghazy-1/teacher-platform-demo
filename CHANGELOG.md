@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 — 2026-12-17 (Client demo)
+- Every screen built with fake data from `src/demo/data.ts`: student home, course (month tabs, lock states), lesson with moving watermark, redeem code, pay by transfer, interactive timed quiz + result, results with chart, profile/devices/parent link; parent report; teacher overview, courses, lesson editor, codes, payments queue (approve/reject), students + detail, quizzes list + builder, announcements, audit log, settings; privacy and reset pages.
+- Demo bar on top of every page to switch between student, teacher and parent views. Login opens the student area without a backend.
+- `npm run build:pages`: builds for GitHub Pages (base path, 404.html fallback, .nojekyll).
+
 ## 0.2.0 — 2026-12-17 (Phase 2: skeleton)
 - React Router 8 data router: public, student (bottom tabs), focus (quiz) and teacher (sidebar) layouts; teacher area and /ui lazy-loaded.
 - Landing page driven by `config/teacher.json`; login and sign-up forms with zod validation (Egyptian mobile format, parent consent). No backend yet.

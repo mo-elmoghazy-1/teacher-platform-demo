@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { Eye, EyeOff, ShieldCheck } from 'lucide-react';
-import { Button, Input, Select, useToast } from '../../components/ui';
+import { Button, Input, Select } from '../../components/ui';
 import { site } from '../../config/site';
 import { fieldErrors, loginSchema, signupSchema } from '../../lib/validation';
 
@@ -9,14 +9,15 @@ import { fieldErrors, loginSchema, signupSchema } from '../../lib/validation';
 
 export function Login() {
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const toast = useToast();
+  const navigate = useNavigate();
 
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.currentTarget));
     const result = loginSchema.safeParse(data);
     setErrors(result.success ? {} : fieldErrors(result.error));
-    if (result.success) toast('البيانات سليمة. الدخول الحقيقي هيشتغل في المرحلة 4.', 'info');
+    // Demo: any valid input opens the student area.
+    if (result.success) navigate('/app');
   };
 
   return (
@@ -24,8 +25,8 @@ export function Login() {
       <h1 className="text-2xl font-bold">أهلًا بيك تاني</h1>
       <p className="mt-1 text-sm text-ink-muted">ادخل عشان تكمّل حصصك.</p>
       <form noValidate onSubmit={submit} className="mt-6 space-y-4">
-        <Input name="phone" label="رقم الموبايل" ltr inputMode="numeric" autoComplete="tel" placeholder="01XXXXXXXXX" error={errors.phone} />
-        <PasswordInput name="password" label="كلمة السر" autoComplete="current-password" error={errors.password} />
+        <Input name="phone" label="رقم الموبايل" ltr inputMode="numeric" autoComplete="tel" placeholder="01XXXXXXXXX" defaultValue="01012344821" error={errors.phone} />
+        <PasswordInput name="password" label="كلمة السر" autoComplete="current-password" defaultValue="demo1234" error={errors.password} />
         <Link to="/reset" className="block text-sm font-semibold text-brand">نسيت كلمة السر؟</Link>
         <Button type="submit" fullWidth>دخول</Button>
       </form>
@@ -33,6 +34,7 @@ export function Login() {
         <ShieldCheck className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden />
         حسابك يشتغل على جهازين بس. لو غيّرت موبايلك كلّم المدرس.
       </div>
+      <Link to="/teacher" className="mt-4 block text-center text-sm text-ink-muted underline">دخول المدرس (للعرض)</Link>
       <p className="mt-6 text-center text-sm text-ink-muted">لسه معندكش حساب؟ <Link to="/signup" className="font-semibold text-brand">اعمل حساب</Link></p>
     </div>
   );
@@ -40,14 +42,15 @@ export function Login() {
 
 export function Signup() {
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const toast = useToast();
+  const navigate = useNavigate();
 
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
     const result = signupSchema.safeParse({ ...Object.fromEntries(form), consent: form.get('consent') === 'on' });
     setErrors(result.success ? {} : fieldErrors(result.error));
-    if (result.success) toast('البيانات سليمة. التسجيل الحقيقي هيشتغل في المرحلة 4.', 'info');
+    // Demo: a valid form opens the student area.
+    if (result.success) navigate('/app');
   };
 
   return (
@@ -76,7 +79,7 @@ export function Signup() {
 }
 
 /** Password field with a show/hide toggle. */
-function PasswordInput(props: { name: string; label: string; autoComplete: string; help?: string; error?: string }) {
+function PasswordInput(props: { name: string; label: string; autoComplete: string; help?: string; error?: string; defaultValue?: string }) {
   const [show, setShow] = useState(false);
   return (
     <div className="relative">

@@ -8,7 +8,8 @@
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "deploy": "npm run build && npx wrangler@4.175.0 deploy"
+    "deploy": "npm run build && npx wrangler@4.175.0 deploy",
+    "build:pages": "node scripts/build-pages.mjs teacher-platform-demo"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.8",

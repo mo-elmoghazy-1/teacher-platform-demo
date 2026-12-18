@@ -6,15 +6,51 @@ const PREVIEW_KEY = 'ui-theme-preview';
 
 /** Writes a theme's base values as CSS variables on <html>. */
 export function applyTheme(theme: Theme): void {
+  current = theme;
+  const dark = isDark();
+  document.documentElement.classList.toggle('dark', dark);
   const root = document.documentElement.style;
-  root.setProperty('--brand', theme.brand);
-  root.setProperty('--ink', theme.ink);
-  root.setProperty('--canvas', theme.canvas);
-  root.setProperty('--surface', theme.surface);
-  root.setProperty('--line', theme.line);
+  root.setProperty('--brand', dark ? lighten(theme.brand) : theme.brand);
+  root.setProperty('--ink', dark ? '#E4EDF1' : theme.ink);
+  root.setProperty('--canvas', dark ? '#07121B' : theme.canvas);
+  root.setProperty('--surface', dark ? '#0E1C27' : theme.surface);
+  root.setProperty('--line', dark ? '#1E3140' : theme.line);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#07121B' : theme.brand);
   root.setProperty('--radius', `${theme.radius}px`);
   root.setProperty('--font', fonts[theme.font].family);
   loadFont(theme.font);
+}
+
+let current: Theme = defaultTheme;
+const MODE_KEY = 'ui-mode';
+
+/** Dark mode: the student's choice on this device, else the phone's setting. */
+export function isDark(): boolean {
+  try {
+    const saved = localStorage.getItem(MODE_KEY);
+    if (saved) return saved === 'dark';
+  } catch {
+    // Storage blocked: follow the device.
+  }
+  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
+}
+
+export function setDark(dark: boolean): void {
+  try { localStorage.setItem(MODE_KEY, dark ? 'dark' : 'light'); } catch { /* ignore */ }
+  applyTheme(current);
+}
+
+/**
+ * Brand color for dark backgrounds. A mid-tone brand already reads on dark and
+ * keeps white text on its buttons readable, so only dark brands get lifted.
+ */
+function lighten(hex: string): string {
+  const [r, g, b] = [1, 3, 5].map((i) => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return lum >= 0.15 ? hex : `color-mix(in oklab, ${hex} 72%, white)`;
 }
 
 /** Adds the Google Fonts stylesheet for a font once. */

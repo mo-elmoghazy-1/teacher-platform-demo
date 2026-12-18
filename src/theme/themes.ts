@@ -30,6 +30,7 @@ export const fonts: Record<FontId, { label: string; family: string; googleParam:
 };
 
 export const themes: Theme[] = [
+  { id: 'lab', name: 'معمل الأحياء', brand: '#0B8AA3', ink: '#0E1C26', canvas: '#F3F7F8', surface: '#FFFFFF', line: '#DCE6EA', radius: 12, font: 'ibm-plex' },
   { id: 'green-ink', name: 'أخضر داكن', brand: '#0B6E4F', ink: '#1C1A17', canvas: '#FAFAF7', surface: '#FFFFFF', line: '#E7E5DF', radius: 8, font: 'ibm-plex' },
   { id: 'nile-teal', name: 'تركواز النيل', brand: '#0F766E', ink: '#15201F', canvas: '#F7FAF9', surface: '#FFFFFF', line: '#E0E7E5', radius: 10, font: 'ibm-plex' },
   { id: 'navy-ink', name: 'كحلي', brand: '#1E3A5F', ink: '#141A22', canvas: '#F8F9FB', surface: '#FFFFFF', line: '#E3E6EB', radius: 8, font: 'ibm-plex' },
@@ -37,6 +38,6 @@ export const themes: Theme[] = [
   { id: 'graphite', name: 'رمادي فحمي', brand: '#27272A', ink: '#18181B', canvas: '#FAFAFA', surface: '#FFFFFF', line: '#E4E4E7', radius: 6, font: 'tajawal' },
 ];
 
-export const DEFAULT_THEME_ID = 'green-ink';
+export const DEFAULT_THEME_ID = 'lab';
 
 export const defaultTheme: Theme = themes.find((t) => t.id === DEFAULT_THEME_ID) ?? themes[0];

@@ -20,7 +20,7 @@ export function Modal({ open, onClose, title, children, footer }: { open: boolea
       ref={ref}
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()} // click on backdrop
-      className="m-auto w-[min(92vw,480px)] rounded-card border border-line bg-surface p-0 text-ink shadow-lg backdrop:bg-ink/40"
+      className="m-auto w-[min(92vw,480px)] rounded-card border border-line bg-surface p-0 text-ink shadow-lg backdrop:bg-night/60"
     >
       <div className="flex items-center justify-between border-b border-line px-5 py-4">
         <h2 className="text-lg font-semibold">{title}</h2>

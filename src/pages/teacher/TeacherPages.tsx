@@ -190,7 +190,7 @@ export function CodesPage() {
       <div className="grid gap-6 lg:grid-cols-3">
         <Card className="space-y-4 p-5">
           <p className="font-semibold">دفعة جديدة</p>
-          <Input label="اسم الدفعة" defaultValue="سنتر الهرم — يناير" />
+          <Input label="اسم الدفعة" defaultValue="سنتر ربيع — يناير" />
           <Select label="الكود بيفتح إيه" options={[{ value: 'jan', label: 'شهر يناير — تالتة ثانوي' }, { value: 'term', label: 'الترم كامل — تالتة ثانوي' }]} />
           <div className="grid grid-cols-2 gap-3">
             <Input label="العدد" type="number" min={1} max={1000} value={count} onChange={(e) => setCount(Number(e.target.value))} />
@@ -353,7 +353,7 @@ export function StudentDetail() {
       </div>
       <Card className="mt-4">
         <p className="border-b border-line p-5 font-semibold">المشاهدة</p>
-        <Table rowKey={(r) => r.t} rows={[{ t: '3. توصيل المقاومات', w: 40, d: 'النهارده' }, { t: '2. قانون أوم', w: 100, d: '14 ديسمبر' }, { t: '1. الكهربية التيارية', w: 100, d: '10 ديسمبر' }]}
+        <Table rowKey={(r) => r.t} rows={[{ t: '3. البنكرياس والكظرية', w: 40, d: 'النهارده' }, { t: '2. الدرقية وجارات الدرقية', w: 100, d: '14 ديسمبر' }, { t: '1. الغدة النخامية', w: 100, d: '10 ديسمبر' }]}
           columns={[{ key: 't', header: 'الحصة', render: (r) => r.t }, { key: 'w', header: 'اتفرج', render: (r) => <span className="num">{r.w}%</span> }, { key: 'd', header: 'آخر مرة', render: (r) => r.d }]} />
       </Card>
     </div>
@@ -366,7 +366,7 @@ export function QuizBuilder() {
   const [active, setActive] = useState(0);
   const q = questions[active];
   const update = (patch: Partial<typeof q>) => setQuestions((list) => list.map((x, i) => (i === active ? { ...x, ...patch } : x)));
-  const add = (tf: boolean) => { setQuestions((l) => [...l, { q: '', choices: tf ? ['صح', 'غلط'] : ['', '', '', ''], correct: 0 }]); setActive(questions.length); };
+  const add = (tf: boolean) => { setQuestions((l) => [...l, { q: '', choices: tf ? ['صح', 'غلط'] : ['', '', '', ''], correct: 0, why: '' }]); setActive(questions.length); };
   return (
     <div>
       <PageHead title={quiz.title} sub="تالتة ثانوي · ديسمبر · الحصة 3" actions={<><Link to="/app/quiz/q-d3" className="inline-flex h-10 items-center rounded-ui border border-line bg-surface px-4 text-sm font-semibold">معاينة كطالب</Link><Button size="sm" className="h-10" onClick={() => toast('الامتحان اتحفظ', 'ok')}>احفظ</Button></>} />
@@ -389,7 +389,10 @@ export function QuizBuilder() {
                 </div>
               ))}
             </div>
-            <div className="mt-4 grid grid-cols-2 gap-3"><Input label="الموضوع" defaultValue="التوصيل على التوازي" /><Input label="الدرجة" type="number" defaultValue={1} /></div>
+            <label className="mt-4 block text-sm font-semibold">شرح الإجابة<span className="font-normal text-ink-muted"> (الطالب بيشوفه بعد ما يسلّم)</span>
+              <textarea value={q.why} onChange={(e) => update({ why: e.target.value })} placeholder="ليه دي الإجابة الصح؟ جملة أو اتنين" className="mt-1.5 h-20 w-full rounded-ui border border-line bg-surface p-3 font-normal" />
+            </label>
+            <div className="mt-4 grid grid-cols-2 gap-3"><Input label="الموضوع" defaultValue="البنكرياس والغدة الكظرية" /><Input label="الدرجة" type="number" defaultValue={1} /></div>
           </Card>
           <div className="grid gap-2 sm:grid-cols-2">
             <Button variant="secondary" icon={<Plus className="size-4" />} onClick={() => add(false)}>سؤال اختيار من متعدد</Button>

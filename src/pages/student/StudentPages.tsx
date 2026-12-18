@@ -4,7 +4,7 @@ import {
   ArrowRight, Bell, ChevronLeft, ChevronRight, CircleCheck, Clock, Copy, FileText, ImageUp, Info, Laptop, Lock, LogOut, PlayCircle, Smartphone, Ticket, Timer,
 } from 'lucide-react';
 import { Badge, Button, Card, Input, cn, useToast } from '../../components/ui';
-import { site } from '../../config/site';
+import { img, site } from '../../config/site';
 import { allLessons, announcements, chart, course, devices, payRequests, quiz, results, student, upcoming, weakTopics, type Lesson } from '../../demo/data';
 
 // Student screens for the client demo. Data is fake (src/demo/data.ts); actions only show messages.
@@ -41,7 +41,7 @@ export function StudentHome() {
 
       <h2 className="mb-2 font-semibold">كمّل من مكان ما وقفت</h2>
       <Card className="overflow-hidden">
-        <Link to={`/app/lessons/${current.id}`} className="flex aspect-video items-center justify-center bg-ink"><PlayCircle className="size-12 text-white/90" /></Link>
+        <Link to={`/app/lessons/${current.id}`} className="relative flex aspect-video items-center justify-center overflow-hidden bg-night"><img src={img('ch2.webp')} alt="" className="absolute inset-0 size-full object-cover opacity-55" /><span className="relative flex size-16 items-center justify-center rounded-full bg-white/15 backdrop-blur"><PlayCircle className="size-10 text-white" /></span></Link>
         <div className="p-4">
           <p className="text-xs text-ink-muted">{current.month} · الحصة <span className="num">{current.n}</span></p>
           <p className="mt-1 font-semibold">{current.title}</p>
@@ -167,7 +167,8 @@ export function LessonPage() {
         <Link to="/app/courses" aria-label="رجوع"><ArrowRight className="size-6" /></Link>
         <span className="text-sm text-ink-muted">{lesson.month} · الحصة <span className="num">{lesson.n}</span></span>
       </div>
-      <div className="relative aspect-video overflow-hidden bg-ink">
+      <div className="relative aspect-video overflow-hidden bg-night">
+        <img src={img('ch2.webp')} alt="" className="absolute inset-0 size-full object-cover opacity-45" />
         <div className="absolute inset-0 flex items-center justify-center"><span className="flex size-16 items-center justify-center rounded-full bg-white/15"><PlayCircle className="size-9 text-white" /></span></div>
         <div className="ltr absolute inset-x-0 bottom-0 flex h-8 items-center gap-3 px-3 text-xs text-white/80 num"><span>12:04 / {lesson.minutes}:00</span><div className="h-1 flex-1 rounded bg-white/20"><div className="h-full rounded bg-white" style={{ width: `${Math.max(lesson.watched, 5)}%` }} /></div></div>
         <Watermark text={`${student.name.split(' ').slice(0, 2).join(' ')} · 4821 · ${student.session}`} />
@@ -402,7 +403,7 @@ export function QuizPage() {
     if (sent.current) return;
     sent.current = true;
     const score = quiz.questions.reduce((s, q, k) => s + (answers[k] === q.correct ? 1 : 0), 0);
-    navigate(`/app/quiz/${quiz.id}/result`, { state: { score, total: quiz.questions.length, used: quiz.minutes * 60 - left } });
+    navigate(`/app/quiz/${quiz.id}/result`, { state: { score, total: quiz.questions.length, used: quiz.minutes * 60 - left, answers } });
   };
 
   useEffect(() => {
@@ -450,7 +451,8 @@ export function QuizPage() {
 }
 
 export function QuizResultPage() {
-  const state = (useLocation().state ?? {}) as { score?: number; total?: number; used?: number };
+  const state = (useLocation().state ?? {}) as { score?: number; total?: number; used?: number; answers?: Record<number, number> };
+  const picked = state.answers ?? { 0: 1, 1: 0, 2: 0, 3: 2, 4: 0 };
   const total = state.total ?? quiz.questions.length;
   const score = state.score ?? 4;
   const wrong = total - score;
@@ -469,13 +471,25 @@ export function QuizResultPage() {
         <Card className="p-3"><p className="text-xl font-bold text-bad num">{wrong}</p><p className="text-xs text-ink-muted">غلط</p></Card>
         <Card className="p-3"><p className="text-xl font-bold num">{quiz.attempts - 1}</p><p className="text-xs text-ink-muted">محاولة فاضلة</p></Card>
       </div>
-      {wrong > 0 && (
-        <>
-          <h2 className="mb-2 mt-6 font-semibold">راجع النقط دي</h2>
-          <div className="flex flex-wrap gap-2"><Badge tone="warn">التوصيل على التوازي</Badge><Badge tone="warn">حساب التيار</Badge></div>
-        </>
-      )}
-      <Card className="mt-6 flex gap-3 p-4 text-sm leading-6 text-ink-muted"><Lock className="size-5 shrink-0" />الإجابات الصح هتظهر بعد ما الامتحان يقفل يوم 20 ديسمبر.</Card>
+      <h2 className="mb-2 mt-6 font-semibold">راجع إجاباتك</h2>
+      <ol className="space-y-2">
+        {quiz.questions.map((q, k) => {
+          const mine = picked[k];
+          const right = mine === q.correct;
+          return (
+            <li key={q.q}>
+              <Card className={cn('p-4 text-sm leading-6', right ? 'border-ok/40' : 'border-bad/40')}>
+                <p className="font-semibold"><span className="num">{k + 1}.</span> {q.q}</p>
+                {mine === undefined
+                  ? <p className="mt-2 text-warn">مجاوبتش على السؤال ده.</p>
+                  : !right && <p className="mt-2 text-bad">إجابتك: {q.choices[mine]}</p>}
+                <p className="mt-1 text-ok">الإجابة الصح: {q.choices[q.correct]}</p>
+                <p className="mt-2 rounded-ui bg-canvas p-2 text-ink-muted">{q.why}</p>
+              </Card>
+            </li>
+          );
+        })}
+      </ol>
       {passed
         ? <Link to="/app/lessons/d4" className="mt-6 flex h-12 items-center justify-center rounded-ui bg-brand font-semibold text-white">روح للحصة الجاية</Link>
         : <Link to={`/app/quiz/${quiz.id}`} className="mt-6 flex h-12 items-center justify-center rounded-ui bg-brand font-semibold text-white">جرّب تاني</Link>}

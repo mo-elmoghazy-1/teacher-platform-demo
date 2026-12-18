@@ -1,35 +1,32 @@
 {
-  "_note": "PLACEHOLDER values. Replace every field marked TODO once the owner confirms them. The app will read branding and prices from this file, so changing it here changes the whole site.",
+  "_note": "Dr. Rabea's details. Prices are SAMPLE values until the owner confirms them.",
   "teacher": {
-    "name": "مستر أحمد سالم",
-    "name_todo": true,
-    "subject": "الفيزياء",
-    "subject_todo": true,
-    "photo": null,
-    "logo": null
+    "name": "دكتور ربيع",
+    "short": "د. ربيع",
+    "title": "طبيب استشاري ومدرّس أحياء لتالتة ثانوي",
+    "subject": "الأحياء",
+    "batch": "دفعة 2027",
+    "photo": "img/teacher.webp",
+    "whatsapp": "01063432862",
+    "whatsapp_intl": "201063432862"
   },
   "grades": [
-    { "id": "g1", "label": "الصف الأول الثانوي" },
-    { "id": "g2", "label": "الصف الثاني الثانوي" },
     { "id": "g3", "label": "الصف الثالث الثانوي" }
   ],
-  "grades_todo": true,
   "pricing": {
     "_todo": true,
     "currency": "EGP",
-    "monthly_egp": 200,
-    "single_lesson_egp": 60,
-    "term_egp": 750,
+    "monthly_egp": 250,
+    "single_lesson_egp": 70,
+    "term_egp": 900,
     "default_access_days": 30
   },
   "payments": {
     "_todo": true,
-    "instapay_handle": "teacher@instapay",
-    "vodafone_cash_number": "010XXXXXXXX"
+    "instapay_handle": "drrabea@instapay",
+    "vodafone_cash_number": "010XXXXXXXX",
+    "methods": ["فودافون كاش", "أورنج كاش", "اتصالات كاش", "WE Pay", "إنستا باي"]
   },
-  "brand": {
-    "primary": "#0B6E4F",
-    "font": "IBM Plex Sans Arabic"
-  },
+  "brand": { "primary": "#0B8AA3", "font": "IBM Plex Sans Arabic" },
   "domain": null
 }

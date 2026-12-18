@@ -1,4 +1,4 @@
-import { Outlet, ScrollRestoration, createBrowserRouter } from 'react-router';
+import { Outlet, ScrollRestoration, createBrowserRouter, createHashRouter } from 'react-router';
 import { PublicLayout } from './layouts/PublicLayout';
 import { FocusLayout, StudentLayout } from './layouts/StudentLayout';
 import { Landing } from './pages/public/Landing';
@@ -29,7 +29,10 @@ function Root() {
   );
 }
 
-export const router = createBrowserRouter(
+// Hash routing for hosts that serve one file only (the private preview page).
+const makeRouter = import.meta.env.VITE_ROUTER === 'hash' ? createHashRouter : createBrowserRouter;
+
+export const router = makeRouter(
   [
     {
       Component: Root,
@@ -92,7 +95,7 @@ export const router = createBrowserRouter(
     },
   ],
   // GitHub Pages serves the site under /<repo>/; Vite's BASE_URL carries that prefix.
-  { basename: import.meta.env.BASE_URL.replace(/\/$/, '') || '/' },
+  import.meta.env.VITE_ROUTER === 'hash' ? {} : { basename: import.meta.env.BASE_URL.replace(/\/$/, '') || '/' },
 );
 
 /** Shown for a moment while a lazy-loaded area (teacher, /ui) downloads. */

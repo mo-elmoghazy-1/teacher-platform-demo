@@ -121,9 +121,9 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 function PhoneSample() {
   const lessons = [
     { n: 1, t: 'الكهربية التيارية', s: 'done' },
-    { n: 2, t: 'قانون أوم', s: 'done' },
-    { n: 3, t: 'توصيل المقاومات', s: 'now' },
-    { n: 4, t: 'قانون كيرشوف', s: 'locked' },
+    { n: 2, t: 'الدرقية وجارات الدرقية', s: 'done' },
+    { n: 3, t: 'البنكرياس والكظرية', s: 'now' },
+    { n: 4, t: 'التغذية الراجعة', s: 'locked' },
   ] as const;
   return (
     <div className="mx-auto w-full max-w-[380px] overflow-hidden rounded-[28px] border border-line bg-canvas">

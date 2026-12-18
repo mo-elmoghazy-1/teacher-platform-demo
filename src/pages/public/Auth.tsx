@@ -63,6 +63,7 @@ export function Signup() {
         <Input name="parentPhone" label="رقم موبايل ولي الأمر" ltr inputMode="numeric" placeholder="01XXXXXXXXX" help="عشان يتابع مستواك." error={errors.parentPhone} />
         <Select name="grade" label="الصف" placeholder="اختار الصف" options={site.grades.map((g) => ({ value: g.id, label: g.label }))} error={errors.grade} />
         <Select name="governorate" label="المحافظة" optional placeholder="اختار" options={governorates.map((g) => ({ value: g, label: g }))} />
+        <Input name="school" label="المدرسة" optional autoComplete="organization" />
         <PasswordInput name="password" label="كلمة السر" autoComplete="new-password" help="8 حروف أو أرقام على الأقل." error={errors.password} />
         <div>
           <label className="flex items-start gap-3 text-sm leading-6">

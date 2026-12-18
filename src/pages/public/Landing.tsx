@@ -3,8 +3,9 @@ import { Link } from 'react-router';
 import { ArrowLeft, Check, ChevronLeft, ChevronRight, ClipboardCheck, Copy, FlaskConical, PlayCircle, RotateCcw, Search, Stethoscope, Trophy, Users, Video, X } from 'lucide-react';
 import { Modal, cn, useToast } from '../../components/ui';
 import { DnaHelix } from '../../components/fx/DnaHelix';
+import { Img } from '../../components/fx/Img';
 import { countUp, useReveal } from '../../components/fx/useReveal';
-import { img, site } from '../../config/site';
+import { site } from '../../config/site';
 import { challenge, chapters, course, type Chapter } from '../../demo/data';
 
 const steps = [
@@ -47,7 +48,7 @@ export function Landing() {
         footer={<Link to="/signup" className={btnPrimary}>اشترك وافتح الفصل</Link>}>
         {chapter && (
           <>
-            <img src={img(chapter.img)} alt="" className="mb-4 aspect-[16/8] w-full rounded-ui object-cover" />
+            <Img name={chapter.img.replace('.webp', '')} sizes="(min-width: 520px) 440px, 90vw" className="mb-4 aspect-[16/8] w-full rounded-ui object-cover" />
             <ol className="space-y-2">
               {chapter.topics.map((t, i) => (
                 <li key={t} className="flex items-center gap-3 rounded-ui border border-line p-3 text-sm">
@@ -64,7 +65,7 @@ export function Landing() {
       <Modal open={!!free} onClose={() => setFree(null)} title={free ?? ''}
         footer={<Link to="/signup" className={btnPrimary}>اعمل حساب مجاني وشوفها</Link>}>
         <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-ui bg-night">
-          <img src={site.photo} alt="" className="absolute inset-0 size-full object-cover opacity-40" />
+          <Img name="teacher" sizes="(min-width: 520px) 440px, 90vw" className="absolute inset-0 size-full object-cover opacity-40" />
           <PlayCircle className="relative size-14 text-white" aria-hidden />
         </div>
         <p className="mt-3 text-sm leading-7 text-ink-muted">الحصة دي مجانية بالكامل ومعاها كويز. محتاج بس حساب مجاني عشان نحفظ درجتك، ومش هتدفع حاجة.</p>
@@ -78,7 +79,7 @@ function Hero({ onFree }: { onFree: () => void }) {
     <section className="relative overflow-hidden bg-night text-white">
       <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(60% 70% at 20% 30%, rgba(11,138,163,.42), transparent 70%), radial-gradient(40% 50% at 90% 90%, rgba(31,169,113,.22), transparent 70%)' }} />
       <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 pt-10 pb-16 md:grid-cols-[1.05fr_1fr] md:pt-16 md:pb-20">
-        <div className="reveal">
+        <div>
           <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold text-white/85">
             <span className="size-1.5 rounded-full bg-[#3FD999]" />الصف الثالث الثانوي · {site.batch}
           </span>
@@ -95,10 +96,10 @@ function Hero({ onFree }: { onFree: () => void }) {
             </button>
           </div>
         </div>
-        <div className="reveal relative" style={{ ['--d' as string]: '120ms' }}>
+        <div className="relative">
           <DnaHelix className="absolute -top-8 -bottom-8 -right-3 z-10 w-24 md:-right-14 md:w-36" />
           <div className="relative overflow-hidden rounded-[22px] ring-1 ring-white/10">
-            <img src={site.photo} alt={site.teacherName} width={1016} height={1144} className="aspect-[8/9] w-full object-cover object-top md:aspect-[1/1]" />
+            <Img name="teacher" eager alt={site.teacherName} sizes="(min-width: 768px) 540px, 92vw" className="aspect-[8/9] w-full object-cover object-top md:aspect-[1/1]" />
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#06131E]/70 via-transparent to-transparent" />
           </div>
           <div className="floaty absolute -bottom-6 left-4 z-20 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 text-[#0E1C26] shadow-xl shadow-black/30">
@@ -238,7 +239,7 @@ function About() {
   return (
     <section className="mx-auto grid max-w-6xl items-center gap-8 px-4 pt-16 md:grid-cols-2">
       <div className="reveal relative">
-        <img src={img('course-cover.webp')} alt={`كورس أحياء تالتة ثانوي مع ${site.teacherName}`} width={1428} height={584} className="h-auto w-full rounded-[20px]" />
+        <Img name="course-cover" alt={`كورس أحياء تالتة ثانوي مع ${site.teacherName}`} sizes="(min-width: 768px) 560px, 92vw" className="h-auto w-full rounded-[20px]" />
         <span className="absolute -top-3 left-4 rounded-full bg-coral px-3 py-1 text-xs font-bold text-white">{site.batch}</span>
       </div>
       <div className="reveal" style={{ ['--d' as string]: '100ms' }}>
@@ -298,7 +299,7 @@ function Chapters({ onOpen }: { onOpen: (c: Chapter) => void }) {
           <button key={c.n} type="button" onClick={() => onOpen(c)}
             className="group overflow-hidden rounded-[18px] border border-line bg-surface text-right transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/10">
             <div className="relative overflow-hidden">
-              <img src={img(c.img)} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              <Img name={c.img.replace('.webp', '')} sizes="(min-width: 900px) 270px, 240px" className="aspect-[16/10] w-full object-cover group-hover:scale-105" />
               <span className="absolute top-3 right-3 rounded-full px-2.5 py-1 text-xs font-bold text-white" style={{ background: c.hue }}>الفصل <span className="num">{c.n}</span></span>
             </div>
             <div className="p-4">
@@ -326,7 +327,7 @@ function FreeLessons({ onPlay }: { onPlay: (t: string) => void }) {
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           {free.map((c, i) => (
             <button key={c.n} type="button" onClick={() => onPlay(c.free!)} className="reveal group relative overflow-hidden rounded-[20px] text-right text-white" style={{ ['--d' as string]: `${i * 100}ms` }}>
-              <img src={img(c.img)} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover transition-transform duration-700 group-hover:scale-105 md:aspect-[16/8]" />
+              <Img name={c.img.replace('.webp', '')} sizes="(min-width: 768px) 560px, 92vw" className="aspect-[16/9] w-full object-cover group-hover:scale-105 md:aspect-[16/8]" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#06131E] via-[#06131E]/40 to-transparent" />
               <span className="absolute inset-0 m-auto flex size-16 items-center justify-center rounded-full bg-white/15 backdrop-blur transition-transform group-hover:scale-110"><PlayCircle className="size-9" aria-hidden /></span>
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">

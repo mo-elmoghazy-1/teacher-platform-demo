@@ -1,12 +1,8 @@
 import { Outlet, ScrollRestoration, createBrowserRouter, createHashRouter } from 'react-router';
 import { PublicLayout } from './layouts/PublicLayout';
-import { FocusLayout, StudentLayout } from './layouts/StudentLayout';
 import { Landing } from './pages/public/Landing';
-import { Login, Signup } from './pages/public/Auth';
-import { ParentReport } from './pages/public/ParentReport';
 import { Privacy, Reset } from './pages/public/Static';
 import { NotFound } from './pages/Placeholder';
-import { CoursePage, LessonPage, MePage, PayPage, QuizPage, QuizResultPage, RedeemPage, ResultsPage, StudentHome } from './pages/student/StudentPages';
 import { Skeleton } from './components/ui';
 import { DemoBar } from './demo/DemoBar';
 
@@ -17,6 +13,18 @@ import { DemoBar } from './demo/DemoBar';
  */
 const teacher = (name: keyof typeof import('./pages/teacher/TeacherPages')) => ({
   lazy: { Component: async () => (await import('./pages/teacher/TeacherPages'))[name] },
+});
+
+// The student area, auth and parent report load on demand too, so the public
+// page that visitors open first downloads as little as possible.
+const student = (name: keyof typeof import('./pages/student/StudentPages')) => ({
+  lazy: { Component: async () => (await import('./pages/student/StudentPages'))[name] },
+});
+const auth = (name: 'Login' | 'Signup') => ({
+  lazy: { Component: async () => (await import('./pages/public/Auth'))[name] },
+});
+const layout = (name: 'StudentLayout' | 'FocusLayout') => ({
+  lazy: { Component: async () => (await import('./layouts/StudentLayout'))[name] },
 });
 
 function Root() {
@@ -42,32 +50,32 @@ export const router = makeRouter(
           Component: PublicLayout,
           children: [
             { path: '/', Component: Landing },
-            { path: '/login', Component: Login },
-            { path: '/signup', Component: Signup },
+            { path: '/login', ...auth('Login') },
+            { path: '/signup', ...auth('Signup') },
             { path: '/reset', Component: Reset },
             { path: '/privacy', Component: Privacy },
           ],
         },
-        { path: '/parent/:token', Component: ParentReport },
+        { path: '/parent/:token', lazy: { Component: async () => (await import('./pages/public/ParentReport')).ParentReport } },
         {
           path: '/app',
-          Component: StudentLayout,
+          ...layout('StudentLayout'),
           children: [
-            { index: true, Component: StudentHome },
-            { path: 'courses', Component: CoursePage },
-            { path: 'lessons/:lessonId', Component: LessonPage },
-            { path: 'redeem', Component: RedeemPage },
-            { path: 'pay', Component: PayPage },
-            { path: 'results', Component: ResultsPage },
-            { path: 'me', Component: MePage },
+            { index: true, ...student('StudentHome') },
+            { path: 'courses', ...student('CoursePage') },
+            { path: 'lessons/:lessonId', ...student('LessonPage') },
+            { path: 'redeem', ...student('RedeemPage') },
+            { path: 'pay', ...student('PayPage') },
+            { path: 'results', ...student('ResultsPage') },
+            { path: 'me', ...student('MePage') },
           ],
         },
         {
           path: '/app/quiz/:quizId',
-          Component: FocusLayout,
+          ...layout('FocusLayout'),
           children: [
-            { index: true, Component: QuizPage },
-            { path: 'result', Component: QuizResultPage },
+            { index: true, ...student('QuizPage') },
+            { path: 'result', ...student('QuizResultPage') },
           ],
         },
         {

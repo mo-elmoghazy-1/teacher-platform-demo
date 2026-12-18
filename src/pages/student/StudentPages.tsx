@@ -4,7 +4,8 @@ import {
   ArrowRight, Bell, ChevronLeft, ChevronRight, CircleCheck, Clock, Copy, FileText, ImageUp, Info, Laptop, Lock, LogOut, PlayCircle, Smartphone, Ticket, Timer,
 } from 'lucide-react';
 import { Badge, Button, Card, Input, cn, useToast } from '../../components/ui';
-import { img, site } from '../../config/site';
+import { site } from '../../config/site';
+import { Img } from '../../components/fx/Img';
 import { allLessons, announcements, chart, course, devices, payRequests, quiz, results, student, upcoming, weakTopics, type Lesson } from '../../demo/data';
 
 // Student screens for the client demo. Data is fake (src/demo/data.ts); actions only show messages.
@@ -41,7 +42,7 @@ export function StudentHome() {
 
       <h2 className="mb-2 font-semibold">كمّل من مكان ما وقفت</h2>
       <Card className="overflow-hidden">
-        <Link to={`/app/lessons/${current.id}`} className="relative flex aspect-video items-center justify-center overflow-hidden bg-night"><img src={img('ch2.webp')} alt="" className="absolute inset-0 size-full object-cover opacity-55" /><span className="relative flex size-16 items-center justify-center rounded-full bg-white/15 backdrop-blur"><PlayCircle className="size-10 text-white" /></span></Link>
+        <Link to={`/app/lessons/${current.id}`} className="relative flex aspect-video items-center justify-center overflow-hidden bg-night"><Img name="ch2" sizes="(min-width: 768px) 600px, 92vw" className="absolute inset-0 size-full object-cover opacity-55" /><span className="relative flex size-16 items-center justify-center rounded-full bg-white/15 backdrop-blur"><PlayCircle className="size-10 text-white" /></span></Link>
         <div className="p-4">
           <p className="text-xs text-ink-muted">{current.month} · الحصة <span className="num">{current.n}</span></p>
           <p className="mt-1 font-semibold">{current.title}</p>
@@ -168,7 +169,7 @@ export function LessonPage() {
         <span className="text-sm text-ink-muted">{lesson.month} · الحصة <span className="num">{lesson.n}</span></span>
       </div>
       <div className="relative aspect-video overflow-hidden bg-night">
-        <img src={img('ch2.webp')} alt="" className="absolute inset-0 size-full object-cover opacity-45" />
+        <Img name="ch2" eager sizes="(min-width: 768px) 700px, 100vw" className="absolute inset-0 size-full object-cover opacity-45" />
         <div className="absolute inset-0 flex items-center justify-center"><span className="flex size-16 items-center justify-center rounded-full bg-white/15"><PlayCircle className="size-9 text-white" /></span></div>
         <div className="ltr absolute inset-x-0 bottom-0 flex h-8 items-center gap-3 px-3 text-xs text-white/80 num"><span>12:04 / {lesson.minutes}:00</span><div className="h-1 flex-1 rounded bg-white/20"><div className="h-full rounded bg-white" style={{ width: `${Math.max(lesson.watched, 5)}%` }} /></div></div>
         <Watermark text={`${student.name.split(' ').slice(0, 2).join(' ')} · 4821 · ${student.session}`} />
